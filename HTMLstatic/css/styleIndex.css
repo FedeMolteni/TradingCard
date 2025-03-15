@@ -1,3 +1,4 @@
+/* General Styles */
 body {
     font-family: Arial, sans-serif;
     margin: 0;
@@ -6,6 +7,7 @@ body {
     color: #333;
 }
 
+/* Header */
 header {
     display: flex;
     align-items: center;
@@ -18,6 +20,7 @@ header img {
     margin-right: 15px;
 }
 
+/* Navigation Bar */
 nav {
     background-color: #005bb5;
     padding: 10px;
@@ -43,23 +46,26 @@ nav a:hover {
     border-radius: 5px;
 }
 
+/* Container for Main Content and Sidebar */
 .container {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    max-width: 1200px;
-    margin: 20px auto;
-    gap: 20px;
+    max-width: 95vw; /* Usa quasi tutta la larghezza dello schermo */
+    margin: 10px auto;
+    gap: 15px; /* Avvicina main e sidebar */
 }
 
+/* Main Content */
 main {
     display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 colonne fisse */
-    gap: 20px;
-    flex: 2;  /* Occupa più spazio rispetto alla sidebar */
-    padding: 20px;
+    grid-template-columns: repeat(4, 1fr); /* 4 colonne per le carte */
+    gap: 15px; /* Ridotto per più compattezza */
+    flex: 2;
+    padding: 15px; /* Ottimizzato per più spazio alle carte */
 }
 
+/* Card Styling */
 article {
     background-color: white;
     padding: 15px;
@@ -87,13 +93,14 @@ article a img:hover {
     transform: scale(1.1);
 }
 
+/* Sidebar */
 aside {
     flex: 1;
     background-color: #eef4ff;
-    padding: 20px;
+    padding: 15px; /* Ridotto per equilibrio */
     border-radius: 10px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    max-width: 300px;
+    max-width: 280px; /* Leggermente più stretto */
 }
 
 aside h3 {
@@ -114,6 +121,17 @@ aside ul li {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
+/* Footer */
+footer {
+    text-align: center;
+    background-color: #0073e6;
+    color: white;
+    padding: 10px;
+    margin-top: 20px;
+    font-weight: bold;
+    border-top: 3px solid #005bb5;
+}
+
 /* Responsive Design */
 @media (max-width: 1024px) {
     main {
@@ -125,23 +143,15 @@ aside ul li {
     .container {
         flex-direction: column; /* Sidebar sotto il main */
         align-items: center;
+        max-width: 100%; /* Occupa tutta la larghezza */
     }
 
     main {
         grid-template-columns: repeat(1, 1fr); /* 1 colonna su schermi piccoli */
+        padding: 10px;
     }
 
     aside {
         max-width: 100%;
     }
-}
-
-footer {
-    text-align: center;
-    background-color: #0073e6;
-    color: white;
-    padding: 10px;
-    margin-top: 20px;
-    font-weight: bold;
-    border-top: 3px solid #005bb5;
 }
