@@ -11,7 +11,6 @@ body {
     height: 100vh;
 }
 
-/* Registration Container */
 .container {
     background: white;
     padding: 20px;
@@ -21,6 +20,42 @@ body {
     text-align: center;
 }
 
-h2 {
-    color: red;
+.container h2 {
+    margin-bottom: 20px;
+    color: #005bb5;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form label {
+    text-align: left;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+form button {
+    background-color: #0073e6;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+form button:hover {
+    background-color: #005bb5;
 }
