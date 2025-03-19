@@ -1,54 +1,73 @@
 document.addEventListener("DOMContentLoaded", function () {
     const form = document.querySelector("form");
 
-    form.addEventListener("submit", function (event) {
-        event.preventDefault(); // Prevent form submission
+    const firstName = document.getElementById("first-name");
+    const lastName = document.getElementById("last-name");
+    const username = document.getElementById("username");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirm-password");
+    let submitButton = null;
 
-        // Get form values
-        const firstName = document.getElementById("first-name").value.trim();
-        const lastName = document.getElementById("last-name").value.trim();
-        const username = document.getElementById("username").value.trim();
-        const password = document.getElementById("password").value;
-        const confirmPassword = document.getElementById("confirm-password").value;
+    const nameRegex = /^[A-Za-z]+$/;  // Only letters
+    const usernameRegex = /^[A-Za-z0-9_]+$/;  // Letters, numbers, underscore
+    const passwordRegex = /^[A-Za-z0-9_]{8,15}$/;  // 8-15 characters, same as username
 
-        // Regular expressions
-        const nameRegex = /^[A-Za-z]+$/; // Only letters
-        const usernameRegex = /^[A-Za-z0-9_]+$/; // Letters, numbers, underscore
-        const passwordRegex = /^[A-Za-z0-9_]{8,15}$/; // 8-15 characters, same as username
-
-        let errors = [];
-
-        // Validate First Name
-        if (!nameRegex.test(firstName)) {
-            errors.push("First Name can only contain uppercase and lowercase letters.");
-        }
-
-        // Validate Last Name
-        if (!nameRegex.test(lastName)) {
-            errors.push("Last Name can only contain uppercase and lowercase letters.");
-        }
-
-        // Validate Username
-        if (!usernameRegex.test(username)) {
-            errors.push("Username can only contain letters, numbers, and underscores.");
-        }
-
-        // Validate Password
-        if (!passwordRegex.test(password)) {
-            errors.push("Password must be 8-15 characters long and contain only letters, numbers, and underscores.");
-        }
-
-        // Validate Confirm Password
-        if (confirmPassword !== password) {
-            errors.push("Confirm Password must match the Password.");
-        }
-
-        // Display Errors or Submit Form
-        if (errors.length > 0) {
-            alert(errors.join("\n")); // Show errors
+    // Function to validate fields and show feedback
+    function validateField(field, regex) {
+        if (regex.test(field.value.trim())) {
+            field.classList.add("valid");
+            field.classList.remove("invalid");
+            return true;
         } else {
-            alert("Registration Successful!"); // Replace with actual form submission logic
-            form.submit();
+            field.classList.add("invalid");
+            field.classList.remove("valid");
+            return false;
         }
-    });
+    }
+
+    function validateConfirmPassword() {
+        if (confirmPassword.value === password.value && passwordRegex.test(confirmPassword.value)) {
+            confirmPassword.classList.add("valid");
+            confirmPassword.classList.remove("invalid");
+            return true;
+        } else {
+            confirmPassword.classList.add("invalid");
+            confirmPassword.classList.remove("valid");
+            return false;
+        }
+    }
+
+    function checkFormValidity() {
+        if (
+            validateField(firstName, nameRegex) &&
+            validateField(lastName, nameRegex) &&
+            validateField(username, usernameRegex) &&
+            validateField(password, passwordRegex) &&
+            validateConfirmPassword()
+        ) {
+            if (!submitButton) {
+                submitButton = document.createElement("button");
+                submitButton.textContent = "Register";
+                submitButton.type = "submit";
+                submitButton.id = "submit-btn";
+                form.appendChild(submitButton);
+
+                submitButton.addEventListener("click", function (event) {
+                    event.preventDefault();
+                    alert("Account creation in progress");
+                });
+            }
+        } else {
+            if (submitButton) {
+                submitButton.remove();
+                submitButton = null;
+            }
+        }
+    }
+
+    firstName.addEventListener("input", checkFormValidity);
+    lastName.addEventListener("input", checkFormValidity);
+    username.addEventListener("input", checkFormValidity);
+    password.addEventListener("input", checkFormValidity);
+    confirmPassword.addEventListener("input", checkFormValidity);
 });
