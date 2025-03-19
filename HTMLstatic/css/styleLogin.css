@@ -59,3 +59,19 @@ form button {
 form button:hover {
     background-color: #005bb5;
 }
+
+input {
+    border: 2px solid gray;
+    padding: 5px;
+    outline: none;
+}
+
+input.valid {
+    border-color: green;
+    background-color: #e6ffe6; /* Light green */
+}
+
+input.invalid {
+    border-color: red;
+    background-color: #ffe6e6; /* Light red */
+}
