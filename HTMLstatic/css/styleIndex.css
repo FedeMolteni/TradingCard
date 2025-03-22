@@ -12,167 +12,235 @@ body {
 }
 
 /* Header */
-header {
-    background: url('https://upload.wikimedia.org/wikipedia/commons/9/98/International_Pok%C3%A9mon_logo.svg') no-repeat center;
-    background-size: contain;
-    height: 150px;
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.logo img {
+    width:300px;
+}
+
+.extra-images {
+    display: flex;
+    align-items: center;
+}
+
+.cross {
+    font-size: 30px;
+    color: #3b3b3b;
+    font-style: italic;
+    margin-right: 20px; /* Spazio tra la "X" e l'immagine */
+    margin-left: 15px;
+}
+
+.additional-image {
+    width: 110;
+    height: 75px;
 }
 
 /* Navigation Bar */
-nav {
-    background: linear-gradient(45deg, #ffcc00, #ff4444);
-    padding: 20px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+.navbar {
+    background-color: #3b3b3b;
+    padding: 15px 0;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar ul {
     display: flex;
     justify-content: center;
-    transition: transform 0.3s ease-in-out;
+    gap: 30px;
 }
 
-nav:hover {
-    transform: scale(1.05);
-}
-
-nav ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-}
-
-nav a {
+.navbar a {
+    color: #ffffff;
     text-decoration: none;
-    color: #fff;
-    font-weight: bold;
-    padding: 12px 20px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 10px;
-    transition: 0.3s;
     font-size: 18px;
+    text-transform: uppercase;
+    padding: 10px;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s ease-in-out;
 }
 
-nav a:hover {
-    background: #ff4444;
-    color: yellow;
-    transform: scale(1.1);
+.navbar a:hover {
+    background-color: #ffcc00;
+    color: #222;
 }
 
 /* Container for Main Content and Sidebar */
 .container {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;  /* Garantisce che il contenuto principale e la sidebar siano allineati orizzontalmente */
     align-items: flex-start;
     max-width: 90vw;
     margin: 20px auto;
     gap: 20px;
     flex-grow: 1;
+    flex-wrap: wrap; /* Permette ai contenuti di adattarsi su schermi più piccoli */
 }
 
 /* Main Content */
-main {
+.main-content {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    flex: 2;
-    padding: 20px;
+    grid-template-columns: repeat(4, 1fr);  /* 3 carte per riga */
+    gap: 10px;  /* Ridotto per far sembrare le carte più vicine */
+    padding: 30px;
+    flex: 3;  /* Consente alla main-content di prendere più spazio */
+    max-width: calc(100% - 350px); /* Per lasciare spazio alla sidebar (300px di larghezza) */
+}
+
+/* Main Content */
+.main-content {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);  /* 4 carte per riga */
+    gap: 15px;
+    padding: 30px;
+    flex: 3;  /* Consente alla main-content di prendere più spazio */
+    max-width: calc(100% - 350px); /* Per lasciare spazio alla sidebar (300px di larghezza) */
+    background-color: rgba(0, 0, 0, 0.3);  /* Aggiunge uno sfondo leggero all'area principale */
+    border-radius: 20px;  /* Bordo arrotondato per l'area principale */
 }
 
 /* Card Styling */
-article {
-    background-color: rgba(255, 255, 255, 0.95);
+.main-content article {
+    background: linear-gradient(135deg, #f0f0f0, #e0e0e0);  /* Aggiunge un gradiente per le carte */
     padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);  /* Ombra più profonda per le carte */
     text-align: center;
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+    width: 180px;
+    margin: 0 auto;
+    overflow: hidden;  /* Nasconde la parte che esce dai bordi */
 }
 
-article:hover {
-    transform: scale(1.1);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+.main-content article:hover {
+    transform: translateY(-5px);  /* Solleva un po' la carta al passaggio del mouse */
+    box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.3);  /* Aumenta l'ombra al passaggio del mouse */
 }
 
-.card-title {
-    margin-bottom: 10px;
-    font-size: 22px;
-    color: #222;
-    text-shadow: 2px 2px #ffcc00;
-    font-weight: bold;
+.main-content article img {
+    max-width: 100%;
+    border-radius: 8px;
+    transition: transform 0.4s ease;
 }
 
-article p {
-    font-size: 18px;
+.main-content article img:hover {
+    transform: scale(1.1);  /* Aumenta la dimensione dell'immagine al passaggio del mouse */
+}
+
+.main-content h3 {
+    font-size: 20px;
     color: #333;
+    margin-bottom: 8px;
+    text-transform: uppercase;
     font-weight: bold;
+    letter-spacing: 1px;  /* Spazio tra le lettere per un effetto più pulito */
 }
 
-article h3 {
-    font-size: 18px;
-    color: #333;
-    font-weight: bold;
+.main-content p {
+    font-size: 16px;
+    color: #666;  /* Colore del testo più chiaro */
+    margin-bottom: 7px;
+    text-transform: capitalize;
 }
 
-article a img {
-    border-radius: 10px;
-    transition: transform 0.3s ease-in-out;
-}
-
-article a img:hover {
-    transform: scale(1.1);
-}
 
 /* Sidebar */
 aside {
-    flex: 1;
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: #f7f7f7;
     padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    max-width: 300px;
-    transition: transform 0.3s;
-}
-
-aside:hover {
-    transform: scale(1.05);
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    width: 300px; /* Larghezza fissa per la sidebar */
+    flex: 1; /* Occupando il 25% dello spazio disponibile */
+    order: 2; /* Mantiene la sidebar a destra */
 }
 
 aside h3 {
+    color: #333;
     text-align: center;
-    color: #d41c1c;
+    font-size: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 15px;
 }
 
 aside ul {
     list-style-type: none;
     padding: 0;
+    margin: 0;
 }
 
 aside ul li {
-    padding: 10px;
     background-color: #fff;
-    margin: 5px 0;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+    color: #555;
     text-align: center;
-    color: #222;
+    transition: 0.3s ease-in-out;
+}
+
+aside ul li:hover {
+    background-color: #ffcc00;
+    color: #333;
+    cursor: pointer;
 }
 
 /* Footer */
 footer {
+    background-color: #333;
+    color: #fff;
     text-align: center;
-    background-color: #d41c1c;
-    color: white;
-    padding: 15px;
+    padding: 20px;
+    font-size: 16px;
     font-weight: bold;
-    border-top: 3px solid #ffcc00;
-    margin-top: auto;
-    position: fixed;
-    bottom: 0;
-    width: 100%;
-    box-shadow: 0px -4px 8px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s;
+    box-shadow: 0px -4px 8px rgba(0, 0, 0, 0.2);
 }
 
-footer:hover {
-    transform: scale(1.05);
+footer p {
+    margin: 0;
+}
+
+/* For tablet and mobile screens (max-width: 1024px) */
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: repeat(2, 1fr);  /* 2 carte per riga su schermi medi */
+        max-width: 100%;  /* Occupa tutto lo spazio disponibile */
+    }
+    
+    .container {
+        flex-direction: column; /* Dispone i contenuti in colonna su schermi più piccoli */
+    }
+
+    aside {
+        width: 100%;  /* La sidebar occupa tutta la larghezza disponibile */
+        order: 1;  /* La sidebar ora viene posizionata sopra il main content */
+    }
+}
+
+/* For small mobile screens (max-width: 480px) */
+@media (max-width: 480px) {
+    .main-content {
+        grid-template-columns: 1fr;  /* 1 carta per riga su schermi piccoli */
+        padding: 15px;
+    }
+
+    .navbar ul {
+        flex-direction: column;  /* I link di navigazione sono disposti in colonna su schermi piccoli */
+        gap: 15px;
+    }
+
+    .site-header .logo img {
+        max-height: 80px;  /* Riduce la dimensione del logo su schermi molto piccoli */
+    }
+
+    footer {
+        font-size: 14px;  /* Riduce la dimensione del testo nel footer */
+    }
 }
