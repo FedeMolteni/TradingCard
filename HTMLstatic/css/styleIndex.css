@@ -1,29 +1,35 @@
 /* General Styles */
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Pokemon Solid', sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #f5f5f5;
-    color: #333;
+    background: url('https://wallpapers.com/images/hd/pokemon-battle-scene-8kll4v6mx5qxfzhl.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 /* Header */
 header {
-    display: flex;
-    align-items: center;
-    background-color: #0073e6;
-    color: white;
-    padding: 10px 20px;
-}
-
-header img {
-    margin-right: 15px;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/9/98/International_Pok%C3%A9mon_logo.svg') no-repeat center;
+    background-size: contain;
+    height: 150px;
 }
 
 /* Navigation Bar */
 nav {
-    background-color: #005bb5;
-    padding: 10px;
+    background: linear-gradient(45deg, #ffcc00, #ff4444);
+    padding: 20px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    transition: transform 0.3s ease-in-out;
+}
+
+nav:hover {
+    transform: scale(1.05);
 }
 
 nav ul {
@@ -31,19 +37,25 @@ nav ul {
     padding: 0;
     margin: 0;
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
+    gap: 20px;
 }
 
 nav a {
     text-decoration: none;
-    color: white;
+    color: #fff;
     font-weight: bold;
-    padding: 8px 15px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    transition: 0.3s;
+    font-size: 18px;
 }
 
 nav a:hover {
-    background-color: #004494;
-    border-radius: 5px;
+    background: #ff4444;
+    color: yellow;
+    transform: scale(1.1);
 }
 
 /* Container for Main Content and Sidebar */
@@ -51,41 +63,58 @@ nav a:hover {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    max-width: 95vw; /* Usa quasi tutta la larghezza dello schermo */
-    margin: 10px auto;
-    gap: 15px; /* Avvicina main e sidebar */
+    max-width: 90vw;
+    margin: 20px auto;
+    gap: 20px;
+    flex-grow: 1;
 }
 
 /* Main Content */
 main {
     display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 colonne per le carte */
-    gap: 15px; /* Ridotto per più compattezza */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
     flex: 2;
-    padding: 15px; /* Ottimizzato per più spazio alle carte */
+    padding: 20px;
 }
 
 /* Card Styling */
 article {
-    background-color: white;
-    padding: 15px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     text-align: center;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 }
 
-article h3 {
+article:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+}
+
+.card-title {
     margin-bottom: 10px;
-    font-size: 18px;
-    color: #333;
+    font-size: 22px;
+    color: #222;
+    text-shadow: 2px 2px #ffcc00;
+    font-weight: bold;
 }
 
 article p {
-    margin: 15px 0;
+    font-size: 18px;
+    color: #333;
+    font-weight: bold;
+}
+
+article h3 {
+    font-size: 18px;
+    color: #333;
+    font-weight: bold;
 }
 
 article a img {
-    border-radius: 5px;
+    border-radius: 10px;
     transition: transform 0.3s ease-in-out;
 }
 
@@ -96,16 +125,21 @@ article a img:hover {
 /* Sidebar */
 aside {
     flex: 1;
-    background-color: #eef4ff;
-    padding: 15px; /* Ridotto per equilibrio */
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    max-width: 280px; /* Leggermente più stretto */
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    max-width: 300px;
+    transition: transform 0.3s;
+}
+
+aside:hover {
+    transform: scale(1.05);
 }
 
 aside h3 {
     text-align: center;
-    color: #005bb5;
+    color: #d41c1c;
 }
 
 aside ul {
@@ -114,44 +148,31 @@ aside ul {
 }
 
 aside ul li {
-    padding: 8px;
-    background-color: white;
+    padding: 10px;
+    background-color: #fff;
     margin: 5px 0;
-    border-radius: 5px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    color: #222;
 }
 
 /* Footer */
 footer {
     text-align: center;
-    background-color: #0073e6;
+    background-color: #d41c1c;
     color: white;
-    padding: 10px;
-    margin-top: 20px;
+    padding: 15px;
     font-weight: bold;
-    border-top: 3px solid #005bb5;
+    border-top: 3px solid #ffcc00;
+    margin-top: auto;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    box-shadow: 0px -4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s;
 }
 
-/* Responsive Design */
-@media (max-width: 1024px) {
-    main {
-        grid-template-columns: repeat(2, 1fr); /* 2 colonne su schermi medi */
-    }
-}
-
-@media (max-width: 768px) {
-    .container {
-        flex-direction: column; /* Sidebar sotto il main */
-        align-items: center;
-        max-width: 100%; /* Occupa tutta la larghezza */
-    }
-
-    main {
-        grid-template-columns: repeat(1, 1fr); /* 1 colonna su schermi piccoli */
-        padding: 10px;
-    }
-
-    aside {
-        max-width: 100%;
-    }
+footer:hover {
+    transform: scale(1.05);
 }
