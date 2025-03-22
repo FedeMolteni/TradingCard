@@ -38,13 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function checkFormValidity() {
-        if (
-            validateField(firstName, nameRegex) &&
-            validateField(lastName, nameRegex) &&
-            validateField(username, usernameRegex) &&
-            validateField(password, passwordRegex) &&
-            validateConfirmPassword()
-        ) {
+        if (validateField(firstName, nameRegex) && validateField(lastName, nameRegex) && validateField(username, usernameRegex) && validateField(password, passwordRegex) && validateConfirmPassword()) {
             if (!submitButton) {
                 submitButton = document.createElement("button");
                 submitButton.textContent = "Register";
