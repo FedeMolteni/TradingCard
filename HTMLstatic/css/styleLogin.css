@@ -1,90 +1,130 @@
 /* General Styles */
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Pokemon Solid', sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #f5f5f5;
-    color: #333;
+    background-size: cover;
+    color: #fff;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    height: 100vh;
+    min-height: 100vh;
+    justify-content: center;
+    animation: fadeIn 1s ease-out;
 }
 
 /* Header */
-header {
+.site-header {
     display: flex;
-    align-items: left;
-    justify-content: left;
-    width: 100%;
-    background-color: #0073e6;
-    color: white;
-    padding: 20px 0;
-    position: fixed;
-    top: 0;
-    left: 0;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    animation: slideIn 1s ease-out; /* Animazione scivolante per l'header */
 }
 
-header img {
-    margin-right: 15px;
+.logo img {
+    width:300px;
+}
+
+.extra-images {
+    display: flex;
+    align-items: center;
+}
+
+.cross {
+    font-size: 30px;
+    color: #3b3b3b;
+    font-style: italic;
+    margin-right: 20px; /* Spazio tra la "X" e l'immagine */
     margin-left: 15px;
 }
 
-.container {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    width: 320px;
-    text-align: center;
-    margin-top: 100px;
+.additional-image {
+    width: 110;
+    height: 75px;
 }
 
+/* Form Container */
 .container h2 {
-    margin-bottom: 20px;
-    color: #005bb5;
+    color: #333;
+    font-size: 30px;
+    font-weight: bold;
+    font-style: italic;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+
+.form-container {
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 30px;
+    max-width: 600px;
+    width: 90%; /* Assicura che si adatti a schermi più piccoli */
+    margin: 40px auto;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    animation: fadeInContent 1s ease-out forwards;
 }
 
 form {
-    display: flex;
-    flex-direction: column;
+    width: 100%; /* Fa sì che il form occupi tutta la larghezza del container */
 }
 
+/* Form Styling */
 form label {
-    text-align: left;
-    margin-bottom: 5px;
-    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 8px;
+    display: block;
+    color: #fff;
 }
 
-form input {
+form input, form select, form textarea {
     width: 100%;
     padding: 10px;
     margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f0f0f0;
+    color: #333;
+    font-size: 16px;
     box-sizing: border-box;
 }
 
 form button {
-    background-color: #0073e6;
-    color: white;
-    padding: 10px;
+    padding: 10px 20px;
+    background-color: #ffcc00;
+    color: #333;
+    font-size: 18px;
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    font-size: 16px;
-    font-weight: bold;
+    width: 100%;
+    transition: background-color 0.3s ease;
 }
 
 form button:hover {
-    background-color: #005bb5;
+    background-color: #ff9900;
 }
 
-input {
-    border: 2px solid gray;
-    padding: 5px;
-    outline: none;
+/* Footer */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0px -4px 8px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    animation: fadeInFooter 1.0s ease-out 1.0s forwards;
+    position: relative;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 0;
 }
 
 input.valid {
@@ -95,4 +135,47 @@ input.valid {
 input.invalid {
     border-color: red;
     background-color: #ffe6e6; /* Light red */
+}
+
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInFooter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes fadeInContent {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
