@@ -9,6 +9,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    animation: fadeIn 1s ease-out; /* Animazione di ingresso della pagina */
 }
 
 /* Header */
@@ -17,6 +18,7 @@ body {
     align-items: center;
     justify-content: center;
     padding: 10px;
+    animation: slideIn 1s ease-out; /* Animazione scivolante per l'header */
 }
 
 .logo img {
@@ -46,6 +48,7 @@ body {
     background-color: #3b3b3b;
     padding: 15px 0;
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    animation: navbarSlide 1s ease-out;
 }
 
 .navbar ul {
@@ -73,53 +76,47 @@ body {
 /* Container for Main Content and Sidebar */
 .container {
     display: flex;
-    justify-content: flex-start;  /* Garantisce che il contenuto principale e la sidebar siano allineati orizzontalmente */
+    justify-content: flex-start;
     align-items: flex-start;
     max-width: 90vw;
     margin: 20px auto;
     gap: 20px;
     flex-grow: 1;
-    flex-wrap: wrap; /* Permette ai contenuti di adattarsi su schermi più piccoli */
+    flex-wrap: wrap;
 }
 
 /* Main Content */
 .main-content {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);  /* 3 carte per riga */
-    gap: 10px;  /* Ridotto per far sembrare le carte più vicine */
-    padding: 30px;
-    flex: 3;  /* Consente alla main-content di prendere più spazio */
-    max-width: calc(100% - 350px); /* Per lasciare spazio alla sidebar (300px di larghezza) */
-}
-
-/* Main Content */
-.main-content {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);  /* 4 carte per riga */
+    grid-template-columns: repeat(4, 1fr);
     gap: 15px;
     padding: 30px;
-    flex: 3;  /* Consente alla main-content di prendere più spazio */
-    max-width: calc(100% - 350px); /* Per lasciare spazio alla sidebar (300px di larghezza) */
-    background-color: rgba(0, 0, 0, 0.3);  /* Aggiunge uno sfondo leggero all'area principale */
-    border-radius: 20px;  /* Bordo arrotondato per l'area principale */
+    flex: 3;
+    max-width: calc(100% - 350px);
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    opacity: 0;
+    animation: fadeInContent 1.5s ease-out forwards; /* Animazione di ingresso per il contenuto principale */
 }
 
 /* Card Styling */
 .main-content article {
-    background: linear-gradient(135deg, #f0f0f0, #e0e0e0);  /* Aggiunge un gradiente per le carte */
+    background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
     padding: 20px;
     border-radius: 12px;
-    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);  /* Ombra più profonda per le carte */
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
     text-align: center;
     transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
     width: 180px;
     margin: 0 auto;
-    overflow: hidden;  /* Nasconde la parte che esce dai bordi */
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeInCard 1s ease-out forwards; /* Animazione per le carte all'ingresso */
 }
 
 .main-content article:hover {
-    transform: translateY(-5px);  /* Solleva un po' la carta al passaggio del mouse */
-    box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.3);  /* Aumenta l'ombra al passaggio del mouse */
+    transform: translateY(-5px);
+    box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.3);
 }
 
 .main-content article img {
@@ -129,7 +126,7 @@ body {
 }
 
 .main-content article img:hover {
-    transform: scale(1.1);  /* Aumenta la dimensione dell'immagine al passaggio del mouse */
+    transform: scale(1.05);
 }
 
 .main-content h3 {
@@ -138,16 +135,15 @@ body {
     margin-bottom: 8px;
     text-transform: uppercase;
     font-weight: bold;
-    letter-spacing: 1px;  /* Spazio tra le lettere per un effetto più pulito */
+    letter-spacing: 1px;
 }
 
 .main-content p {
     font-size: 16px;
-    color: #666;  /* Colore del testo più chiaro */
+    color: #666;
     margin-bottom: 7px;
     text-transform: capitalize;
 }
-
 
 /* Sidebar */
 aside {
@@ -155,9 +151,11 @@ aside {
     padding: 20px;
     border-radius: 12px;
     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-    width: 300px; /* Larghezza fissa per la sidebar */
-    flex: 1; /* Occupando il 25% dello spazio disponibile */
-    order: 2; /* Mantiene la sidebar a destra */
+    width: 300px;
+    flex: 1;
+    order: 2;
+    opacity: 0;
+    animation: fadeInSidebar 1s ease-out forwards; /* Animazione per la sidebar */
 }
 
 aside h3 {
@@ -201,6 +199,8 @@ footer {
     font-size: 16px;
     font-weight: bold;
     box-shadow: 0px -4px 8px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    animation: fadeInFooter 1.5s ease-out 1.5s forwards; /* Animazione per il footer */
 }
 
 footer p {
@@ -210,37 +210,106 @@ footer p {
 /* For tablet and mobile screens (max-width: 1024px) */
 @media (max-width: 1024px) {
     .main-content {
-        grid-template-columns: repeat(2, 1fr);  /* 2 carte per riga su schermi medi */
-        max-width: 100%;  /* Occupa tutto lo spazio disponibile */
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 100%;
     }
     
     .container {
-        flex-direction: column; /* Dispone i contenuti in colonna su schermi più piccoli */
+        flex-direction: column;
     }
 
     aside {
-        width: 100%;  /* La sidebar occupa tutta la larghezza disponibile */
-        order: 1;  /* La sidebar ora viene posizionata sopra il main content */
+        width: 100%;
+        order: 1;
+        margin-top: 20px;
     }
 }
 
 /* For small mobile screens (max-width: 480px) */
 @media (max-width: 480px) {
     .main-content {
-        grid-template-columns: 1fr;  /* 1 carta per riga su schermi piccoli */
+        grid-template-columns: 1fr;
         padding: 15px;
     }
 
     .navbar ul {
-        flex-direction: column;  /* I link di navigazione sono disposti in colonna su schermi piccoli */
+        flex-direction: column;
         gap: 15px;
+        justify-content: center;
     }
 
     .site-header .logo img {
-        max-height: 80px;  /* Riduce la dimensione del logo su schermi molto piccoli */
+        max-height: 80px;
     }
 
     footer {
-        font-size: 14px;  /* Riduce la dimensione del testo nel footer */
+        font-size: 14px;
+    }
+
+    .navbar {
+        padding: 10px 0;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInContent {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInCard {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeInSidebar {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes navbarSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInFooter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
     }
 }
