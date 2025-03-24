@@ -1,0 +1,314 @@
+/* General Styles */
+body {
+    font-family: 'Pokemon Solid', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-size: cover;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    animation: fadeIn 1s ease-out; /* Animazione di ingresso della pagina */
+}
+
+/* Header */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    animation: slideIn 1s ease-out; /* Animazione scivolante per l'header */
+}
+
+.logo img {
+    width:300px;
+}
+
+.extra-images {
+    display: flex;
+    align-items: center;
+}
+
+.cross {
+    font-size: 30px;
+    color: #3b3b3b;
+    font-style: italic;
+    margin-right: 20px; /* Spazio tra la "X" e l'immagine */
+    margin-left: 15px;
+}
+
+.additional-image {
+    width: 110;
+    height: 75px;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #3b3b3b;
+    padding: 15px 0;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    animation: navbarSlide 1s ease-out;
+}
+
+.navbar ul {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.navbar a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    text-transform: uppercase;
+    padding: 10px;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s ease-in-out;
+}
+
+.navbar a:hover {
+    background-color: #ffcc00;
+    color: #222;
+}
+
+/* Container for Main Content and Sidebar */
+.container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    max-width: 90vw;
+    margin: 20px auto;
+    gap: 20px;
+    flex-grow: 1;
+    flex-wrap: wrap;
+}
+
+/* Main Content */
+.main-content {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 30px;
+    flex: 3;
+    max-width: calc(100% - 350px);
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    opacity: 0;
+    animation: fadeInContent 1.5s ease-out forwards; /* Animazione di ingresso per il contenuto principale */
+}
+
+/* Card Styling */
+.main-content article {
+    background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+    width: 180px;
+    margin: 0 auto;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeInCard 1s ease-out forwards; /* Animazione per le carte all'ingresso */
+}
+
+.main-content article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.main-content article img {
+    max-width: 100%;
+    border-radius: 8px;
+    transition: transform 0.4s ease;
+}
+
+.main-content article img:hover {
+    transform: scale(1.05);
+}
+
+.main-content h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.main-content p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 7px;
+    text-transform: capitalize;
+}
+
+/* Sidebar */
+aside {
+    background-color: #f7f7f7;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    flex: 1;
+    order: 2;
+    opacity: 0;
+    animation: fadeInSidebar 1s ease-out forwards; /* Animazione per la sidebar */
+}
+
+aside h3 {
+    color: #333;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+aside ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+aside ul li {
+    background-color: #fff;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+    color: #555;
+    text-align: center;
+    transition: 0.3s ease-in-out;
+}
+
+aside ul li:hover {
+    background-color: #ffcc00;
+    color: #333;
+    cursor: pointer;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0px -4px 8px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    animation: fadeInFooter 1.5s ease-out 1.5s forwards; /* Animazione per il footer */
+}
+
+footer p {
+    margin: 0;
+}
+
+/* For tablet and mobile screens (max-width: 1024px) */
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 100%;
+    }
+    
+    .container {
+        flex-direction: column;
+    }
+
+    aside {
+        width: 100%;
+        order: 1;
+        margin-top: 20px;
+    }
+}
+
+/* For small mobile screens (max-width: 480px) */
+@media (max-width: 480px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .site-header .logo img {
+        max-height: 80px;
+    }
+
+    footer {
+        font-size: 14px;
+    }
+
+    .navbar {
+        padding: 10px 0;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInContent {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInCard {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeInSidebar {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes navbarSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInFooter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}

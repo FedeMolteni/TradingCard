@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="YourName">
+    <meta name="description" content="Sell Your Card">
+    <title>Sell a Card</title>
+    <link rel="stylesheet" href="css/styleSaleForm.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="logo">
+            <!-- Link per il Pokémon Logo -->
+            <a href="index.html">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/International_Pok%C3%A9mon_logo.svg"
+                    alt="Pokémon Logo">
+            </a>
+        </div>
+        <div class="extra-images">
+            <span class="cross">X</span>
+            <!-- Link per l'altra immagine -->
+            <a href="index.html">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_of_SUPSI_Scuola_universitaria_professionale_della_Svizzera_italiana_02.jpg"
+                    alt="Altra Immagine" class="additional-image">
+            </a>
+        </div>
+    </header>
+
+    <div class="form-container">
+        <form action="#" method="post">
+            <label for="card-name">Card Name:</label>
+            <input type="text" id="card-name" name="card-name" required>
+
+            <label for="author">Your Name:</label>
+            <input type="text" id="author" name="author" required>
+
+            <label for="date">Date:</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="condition">Condition:</label>
+            <select id="condition" name="condition">
+                <option value="mint">Mint</option>
+                <option value="near-mint">Near-Mint</option>
+                <option value="played">Played</option>
+            </select>
+
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" required></textarea>
+
+            <label for="image">Upload Image:</label>
+            <input type="file" id="image" name="image">
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Copyleft &copy; 2025 by Federico Molteni | Pokémon Fan Market</p>
+    </footer>
+</body>
+
+</html>
