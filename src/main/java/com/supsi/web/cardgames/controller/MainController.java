@@ -1,0 +1,35 @@
+package com.supsi.web.cardgames.controller;
+
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import java.io.IOException;
+
+@Controller
+public class MainController {
+    CardService cardService = new CardService();
+    MainService mainService = new MainService();
+
+    @GetMapping("/")
+    public ResponseEntity<String> index() throws IOException {
+        return ResponseEntity.ok()
+                .contentType(MediaType.TEXT_HTML)
+                .body(this.mainService.getAndPopulateHTMLHomePage(cardService.getCards()));
+    }
+
+    @GetMapping("/card/new")
+    public ResponseEntity<Resource> newCard(){
+        return ResponseEntity.ok()
+                .contentType(MediaType.TEXT_HTML)
+                .body(this.mainService.getNewCardFormPage());
+    }
+
+    @PostMapping("/card/new")
+    public String createCard(Card card) {
+        this.cardService.saveCard(card);
+        return "redirect:/";
+    }
+
+}
