@@ -9,10 +9,5 @@ import java.util.List;
 @Getter
 public class CardService {
     List<Card> cards = new ArrayList<>();
-
-
-    public void saveCard(Card card) {
-
-
-    }
+    public void saveCard(Card card) {}
 }
