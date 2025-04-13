@@ -19,6 +19,7 @@ public class Card {
 
     private CardCondition condition;
 
+    private CardType cardType;
 }
 
 
