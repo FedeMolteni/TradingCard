@@ -10,8 +10,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class MainService {
-
-
     public String getAndPopulateHTMLHomePage(List<Card> cards){
         Resource resource = new ClassPathResource("templates/index.html");
         String file = null;
@@ -21,8 +19,19 @@ public class MainService {
             throw new RuntimeException(e);
         }
         System.out.println(cards);
-        String cardLis = cards.stream().map(card -> "<li>"+card.getName()+"</li>").collect(Collectors.joining());
-        file = file.replace("$$cards", cardLis);
+        String cardArticles = cards.stream()
+                .map(card ->
+                        "<article>\n" +
+                                "    <h3>" + card.getName() + "</h3>\n" +
+                                "    <p>Condition: " + card.getCondition() + "</p>\n" +
+                                "    <a href=\"cardSale1Details.html\">\n" +
+                                "        <img src=\"\">\n" +
+                                "    </a>\n" +
+                                "</article>"
+                )
+                .collect(Collectors.joining("\n"));
+
+        file = file.replace("$$cards", cardArticles);
         return file;
     }
 

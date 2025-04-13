@@ -14,7 +14,7 @@
     <header class="site-header">
         <div class="logo">
             <!-- Link per il Pokémon Logo -->
-            <a href="/templates/index.html">
+            <a href="/">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/International_Pok%C3%A9mon_logo.svg"
                     alt="Pokémon Logo">
             </a>
@@ -22,7 +22,7 @@
         <div class="extra-images">
             <span class="cross">X</span>
             <!-- Link per l'altra immagine -->
-            <a href="/templates/index.html">
+            <a href="/">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_of_SUPSI_Scuola_universitaria_professionale_della_Svizzera_italiana_02.jpg"
                     alt="Altra Immagine" class="additional-image">
             </a>
@@ -32,7 +32,7 @@
     <div class="form-container">
         <form action="#" method="post">
             <label for="card-name">Card Name:</label>
-            <input type="text" id="card-name" name="card-name" required>
+            <input type="text" id="card-name" name="name" required>
 
             <label for="author">Your Name:</label>
             <input type="text" id="author" name="author" required>
@@ -42,9 +42,13 @@
 
             <label for="condition">Condition:</label>
             <select id="condition" name="condition">
-                <option value="mint">Mint</option>
-                <option value="near-mint">Near-Mint</option>
-                <option value="played">Played</option>
+                <option value="MINT">Mint</option>
+                <option value="NEAR_MINT">Near-Mint</option>
+                <option value="EXCELLENT">Excellent</option>
+                <option value="GOOD">Good</option>
+                <option value="LIGHT_PLAYED">Light-played</option>
+                <option value="PLAYED">Played</option>
+                <option value="POOR">Poor</option>
             </select>
 
             <label for="description">Description:</label>

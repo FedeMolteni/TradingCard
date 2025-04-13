@@ -9,8 +9,6 @@ public class CardService {
 
     List<Card> cards = new ArrayList<>();
 
-
-
     public List<Card> getCards() {
         return cards;
     }
@@ -18,6 +16,5 @@ public class CardService {
     public void saveCard(Card card) {
         cards.add(card);
     }
-
 }
 
