@@ -15,26 +15,26 @@ import java.io.IOException;
 @Controller
 public class MainController {
 
-    CardService cardService = new CardService();
-    MainService mainService = new MainService();
+    private final CardService cardService = new CardService();
+    private final MainService mainService = new MainService();
 
     @GetMapping("/")
     public ResponseEntity<String> index() throws IOException {
         return ResponseEntity.ok()
                 .contentType(MediaType.TEXT_HTML)
-                .body(this.mainService.getAndPopulateHTMLHomePage(cardService.getCards()));
+                .body(mainService.getAndPopulateHTMLHomePage(cardService.getCards()));
     }
 
     @GetMapping("/card/new")
-    public ResponseEntity<Resource> newCard(){
+    public ResponseEntity<Resource> newCard() {
         return ResponseEntity.ok()
                 .contentType(MediaType.TEXT_HTML)
-                .body(this.mainService.getNewCardFormPage());
+                .body(mainService.getNewCardFormPage());
     }
 
     @PostMapping("/card/new")
     public String createCard(Card card) {
-        this.cardService.saveCard(card);
+        cardService.saveCard(card);
         return "redirect:/";
     }
 }
