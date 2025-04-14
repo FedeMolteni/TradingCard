@@ -37,4 +37,21 @@ public class CardService {
         }
         cards.add(card);
     }
+
+    public void updateCard(long id, Card updatedCard) {
+        Card existingCard = getCardById(id);
+        if (existingCard != null) {
+            existingCard.setName(updatedCard.getName());
+            existingCard.setCondition(updatedCard.getCondition());
+            existingCard.setCardType(updatedCard.getCardType());
+            existingCard.setImageUrl(
+                    (updatedCard.getImageUrl() == null || updatedCard.getImageUrl().isBlank())
+                            ? "https://via.placeholder.com/180x230?text=No+Image"
+                            : updatedCard.getImageUrl()
+            );
+        } else {
+            throw new IllegalArgumentException("Card with ID " + id + " not found.");
+        }
+    }
+
 }

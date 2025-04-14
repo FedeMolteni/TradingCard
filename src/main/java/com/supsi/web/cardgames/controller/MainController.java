@@ -8,11 +8,8 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
-import java.io.IOException;
 import java.util.List;
 
 @Controller
@@ -21,37 +18,72 @@ public class MainController {
     private final CardService cardService = new CardService();
     private final MainService mainService = new MainService();
 
+    // a. GET /
     @GetMapping("/")
     public String showHomePage(Model model) {
         model.addAttribute("cards", cardService.getCards());
-        return "index"; // Thymeleaf prende index da templates
+        return "index";
     }
 
-    @GetMapping("/card/new")
-    public ResponseEntity<Resource> newCard() {
-        return ResponseEntity.ok()
-                .contentType(MediaType.TEXT_HTML)
-                .body(mainService.getNewCardFormPage());
-    }
-
-    @PostMapping("/card/new")
-    public String createCard(Card card) {
-        cardService.saveCard(card);
-        return "redirect:/";
-    }
-
-    @GetMapping("/card/details/{id}")
+    // b. GET /card/{id}
+    @GetMapping("/card/{id}")
     public String getCardDetails(@PathVariable int id, Model model) {
         List<Card> cards = cardService.getCards();
 
-        if (id > cards.size()) {
-            System.out.println(cards.size());
+        if (id < 0 || id > cards.size()) {
             return "redirect:/";
         }
+
         Card card = cards.get(id - 1);
         model.addAttribute("card", card);
         return "cardDetails";
     }
 
-}
+    // c. GET /card/new
+    @GetMapping("/card/new")
+    public String newCardForm(Model model) {
+        model.addAttribute("card", new Card());
+        return "cardSaleForm";
+    }
 
+    // d. POST /card/new
+    @PostMapping("/card/new")
+    public String createCard(@ModelAttribute Card card) {
+        cardService.saveCard(card);
+        return "redirect:/";
+    }
+
+    // e. GET /card/{id}/edit
+    @GetMapping("/card/{id}/edit")
+    public String editCardForm(@PathVariable int id, Model model) {
+        List<Card> cards = cardService.getCards();
+
+        if (id < 0 || id > cards.size()) {
+            return "redirect:/";
+        }
+
+        Card card = cards.get(id - 1);
+        model.addAttribute("card", card);
+        return "cardSaleForm"; //  stesso form per edit e create
+    }
+
+    // f. POST /card/{id}/edit
+    @PostMapping("/card/{id}/edit")
+    public String updateCard(@PathVariable int id, @ModelAttribute Card card) {
+        cardService.updateCard(id, card);
+        return "redirect:/";
+    }
+
+//    // g. GET /card/{id}/delete
+//    @GetMapping("/card/{id}/delete")
+//    public String deleteCard(@PathVariable int id) {
+//        cardService.deleteCard(id);
+//        return "redirect:/";
+//    }
+
+    // h. GET /register
+    @GetMapping("/register")
+    public String registerPage() {
+        return "login";
+    }
+}
