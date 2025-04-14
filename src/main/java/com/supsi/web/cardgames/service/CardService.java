@@ -31,7 +31,7 @@ public class CardService {
         if (card.getId() == null) {
             card.setId(idGenerator.incrementAndGet());
         }
-        // imposta un'immagine di default se manca (da provare)
+        // imposta un'immagine di default se manca, giusto per visualizzare qualcosa
         if (card.getImageUrl() == null || card.getImageUrl().isBlank()) {
             card.setImageUrl("https://placehold.co/180x230");
         }
@@ -41,14 +41,24 @@ public class CardService {
     public void updateCard(long id, Card updatedCard) {
         Card existingCard = getCardById(id);
         if (existingCard != null) {
+            // update del nome
             existingCard.setName(updatedCard.getName());
+            // update della descrizione
+            existingCard.setDescription(updatedCard.getDescription());
+            // update della data di creazione
+            existingCard.setDate(updatedCard.getDate());
+            // update della condizione della carta
             existingCard.setCondition(updatedCard.getCondition());
+            // update del tipo della carta
             existingCard.setCardType(updatedCard.getCardType());
+            // update dell'immagine
             existingCard.setImageUrl(
                     (updatedCard.getImageUrl() == null || updatedCard.getImageUrl().isBlank())
                             ? "https://placehold.co/180x230"
                             : updatedCard.getImageUrl()
             );
+            // update dell'autore
+            existingCard.setAuthor(updatedCard.getAuthor());
         } else {
             throw new IllegalArgumentException("Card with ID " + id + " not found.");
         }

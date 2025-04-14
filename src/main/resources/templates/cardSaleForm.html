@@ -30,41 +30,46 @@
     </header>
 
     <div class="form-container">
-        <form action="#" method="post">
-            <label for="card-name">Card Name:</label>
-            <input type="text" id="card-name" name="name" required>
 
-            <label for="author">Your Name:</label>
-            <input type="text" id="author" name="author" required>
+        <form th:action="${card.id} != null ? '/card/' + ${card.id} + '/edit' : '/card/new'"
+              th:object="${card}" method="post" class="card-form">
 
-            <label for="date">Date:</label>
-            <input type="date" id="date" name="date" required>
+            <h2 th:text="${card.id} != null ? 'Modifica Carta' : 'Aggiungi Nuova Carta'"></h2>
 
-            <label for="condition">Condition:</label>
-            <select id="condition" name="condition">
-                <option value="MINT">Mint</option>
-                <option value="NEAR_MINT">Near-Mint</option>
-                <option value="EXCELLENT">Excellent</option>
-                <option value="GOOD">Good</option>
-                <option value="LIGHT_PLAYED">Light-played</option>
-                <option value="PLAYED">Played</option>
-                <option value="POOR">Poor</option>
+            <label for="name">Nome:</label>
+            <input type="text" id="name" name="name" th:field="*{name}" required />
+
+            <label for="description">Descrizione:</label>
+            <textarea id="description" name="description" th:field="*{description}" required></textarea>
+
+            <label for="date">Data di pubblicazione:</label>
+            <input type="date" id="date" name="date" th:field="*{date}" required />
+
+            <label for="condition">Condizione:</label>
+            <select id="condition" name="condition" th:field="*{condition}">
+                <option th:each="cond : ${conditions}"
+                        th:value="${cond}"
+                        th:text="${cond.name().replace('_', ' ')}"
+                        th:selected="${cond} == ${card.condition}">
+                </option>
             </select>
 
-            <label for="condition">Card Type:</label>
-            <select id="cardType" name="cardType">
-                <option value="POKEMON">Pokemon</option>
-                <option value="YU_GI_OH">Yu-Gi-Oh!</option>
-                <option value="MAGIC_THE_GATHERING">Magic: the gathering</option>
+            <label for="cardType">Tipo di Carta:</label>
+            <select id="cardType" name="cardType" th:field="*{cardType}">
+                <option th:each="type : ${cardTypes}"
+                        th:value="${type}"
+                        th:text="${type.name().replace('_', ' ')}"
+                        th:selected="${type} == ${card.cardType}">
+                </option>
             </select>
 
-            <label for="description">Description:</label>
-            <textarea id="description" name="description" required></textarea>
+            <label for="imageUrl">URL Immagine:</label>
+            <input type="url" id="imageUrl" name="imageUrl" th:field="*{imageUrl}" />
 
-            <label for="image">Upload Image:</label>
-            <input type="file" id="image" name="image">
+            <label for="author">Autore:</label>
+            <input type="text" id="author" name="author" th:field="*{author}" required />
 
-            <button type="submit">Submit</button>
+            <button type="submit" class="buy-btn" th:text="${card.id} != null ? 'Salva Modifiche' : 'Crea Carta'"></button>
         </form>
     </div>
 

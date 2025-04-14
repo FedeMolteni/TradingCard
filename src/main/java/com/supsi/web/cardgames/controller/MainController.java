@@ -1,11 +1,10 @@
 package com.supsi.web.cardgames.controller;
 
 import com.supsi.web.cardgames.model.Card;
+import com.supsi.web.cardgames.model.CardCondition;
+import com.supsi.web.cardgames.model.CardType;
 import com.supsi.web.cardgames.service.CardService;
 import com.supsi.web.cardgames.service.MainService;
-import org.springframework.core.io.Resource;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -43,6 +42,8 @@ public class MainController {
     @GetMapping("/card/new")
     public String newCardForm(Model model) {
         model.addAttribute("card", new Card());
+        model.addAttribute("conditions", CardCondition.values());
+        model.addAttribute("cardTypes", CardType.values());
         return "cardSaleForm";
     }
 
@@ -64,6 +65,8 @@ public class MainController {
 
         Card card = cards.get(id - 1);
         model.addAttribute("card", card);
+        model.addAttribute("conditions", CardCondition.values());
+        model.addAttribute("cardTypes", CardType.values());
         return "cardSaleForm"; //  stesso form per edit e create
     }
 
