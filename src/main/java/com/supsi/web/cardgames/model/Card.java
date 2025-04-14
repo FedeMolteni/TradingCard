@@ -7,6 +7,7 @@ import java.util.Date;
 
 @Getter @Setter @AllArgsConstructor @NoArgsConstructor @ToString
 public class Card {
+    private String id;
 
     private String name;
 
@@ -20,6 +21,8 @@ public class Card {
     private CardCondition condition;
 
     private CardType cardType;
+
+    private String imageUrl;
 }
 
 
