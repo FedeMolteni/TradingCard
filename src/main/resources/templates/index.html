@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">>
 <head>
     <meta charset="UTF-8">
     <meta name="author" content="Federico Molteni">
@@ -32,7 +32,6 @@
     <div class="container">
         <!-- Main Content -->
         <div class="main-content">
-
             <div th:each="card : ${cards}">
                 <article>
                     <h3 th:text="${card.name}">Card Name</h3>
@@ -43,14 +42,6 @@
                     </a>
                 </article>
             </div>
-
-            <article>
-                <h3>Charizard V</h3>
-                <p>Condition: Near-Mint</p>
-                <a href="/cardSale1Details.html">
-                    <img src="https://m.media-amazon.com/images/I/71ncQqicNKL.jpg" width="180" height="230" alt="Charizard V Card">
-                </a>
-            </article>
         </div>
 
         <!-- Sidebar -->

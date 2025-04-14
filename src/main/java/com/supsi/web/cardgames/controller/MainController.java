@@ -9,9 +9,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import java.io.IOException;
+import java.util.List;
 
 @Controller
 public class MainController {
@@ -37,5 +39,19 @@ public class MainController {
         cardService.saveCard(card);
         return "redirect:/";
     }
+
+    @GetMapping("/card/details/{id}")
+    public String getCardDetails(@PathVariable int id, Model model) {
+        List<Card> cards = cardService.getCards();
+
+        if (id > cards.size()) {
+            System.out.println(cards.size());
+            return "redirect:/";
+        }
+        Card card = cards.get(id - 1);
+        model.addAttribute("card", card);
+        return "cardDetails";
+    }
+
 }
 
