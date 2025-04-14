@@ -77,12 +77,12 @@ public class MainController {
         return "redirect:/";
     }
 
-//    // g. GET /card/{id}/delete
-//    @GetMapping("/card/{id}/delete")
-//    public String deleteCard(@PathVariable int id) {
-//        cardService.deleteCard(id);
-//        return "redirect:/";
-//    }
+    // g. GET /card/{id}/delete
+    @GetMapping("/card/{id}/delete")
+    public String deleteCard(@PathVariable int id) {
+        cardService.deleteCard(id);
+        return "redirect:/";
+    }
 
     // h. GET /register
     @GetMapping("/register")

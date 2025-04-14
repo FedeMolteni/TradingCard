@@ -25,7 +25,7 @@ public class CardService {
         // PER CONTROLLO:
         System.out.println(card.toString());
         if (card.getName() == null || card.getCondition() == null || card.getCardType() == null) {
-            throw new IllegalArgumentException("Incomplete card data");
+            throw new IllegalArgumentException("Incomplete card data in saveCard");
         }
         // Assegna un ID univoco se non è già presente
         if (card.getId() == null) {
@@ -60,8 +60,22 @@ public class CardService {
             // update dell'autore
             existingCard.setAuthor(updatedCard.getAuthor());
         } else {
-            throw new IllegalArgumentException("Card with ID " + id + " not found.");
+            throw new IllegalArgumentException("Card with ID " + id + " not found while updating.");
         }
     }
+
+    public void deleteCard(int id) {
+        if (id <= 0 || id > cards.size()) {
+            throw new IllegalArgumentException("Card with ID " + id + " not found while removing.");
+        }
+        cards.remove(id - 1);
+        idGenerator.decrementAndGet();
+        for (Card card : cards) {
+            if (card != null) {
+                card.setId(card.getId() - 1);
+            }
+        }
+    }
+
 
 }
