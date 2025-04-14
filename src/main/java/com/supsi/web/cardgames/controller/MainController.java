@@ -9,6 +9,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Date;
 import java.util.List;
 
 @Controller
@@ -16,6 +17,24 @@ public class MainController {
 
     private final CardService cardService = new CardService();
     private final MainService mainService = new MainService();
+
+    public MainController() {
+        // Aggiunta carte iniziali
+        cardService.saveCard(new Card(
+                1L, "Charizard", "Carta potente di Charizard.", new Date(), "Ash",
+                CardCondition.MINT, CardType.POKEMON, "https://i.ebayimg.com/images/g/UdUAAOSwBCdgHuXx/s-l1200.jpg"
+        ));
+
+        cardService.saveCard(new Card(
+                2L, "Pikachu", "Carta iconica di Pikachu.", new Date(), "Misty",
+                CardCondition.EXCELLENT, CardType.POKEMON, "https://m.media-amazon.com/images/I/51sQ8DDmrsL._AC_UF1000,1000_QL80_.jpg"
+        ));
+
+        cardService.saveCard(new Card(
+                3L, "Blue-Eyes W.D.", "Carta rara di Blue-Eyes White Dragon.", new Date(), "Seto Kaiba",
+                CardCondition.MINT, CardType.YU_GI_OH, "https://m.media-amazon.com/images/I/51zbY7ES7zL._AC_UF1000,1000_QL80_DpWeblab_.jpg"
+        ));
+    }
 
     // a. GET /
     @GetMapping("/")

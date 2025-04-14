@@ -72,6 +72,7 @@ public class CardService {
         idGenerator.decrementAndGet();
         for (Card card : cards) {
             if (card != null) {
+                // riporto indietro tutti gli id delle carte così che sia uguale all'indice nella lista
                 card.setId(card.getId() - 1);
             }
         }
