@@ -7,7 +7,7 @@ import java.util.Date;
 
 @Getter @Setter @AllArgsConstructor @NoArgsConstructor @ToString
 public class Card {
-    private String id;
+    private Long id;
 
     private String name;
 

@@ -32,13 +32,18 @@
     <div class="container">
         <!-- Main Content -->
         <div class="main-content">
-            <article>
-                <h3>Pikachu VMAX</h3>
-                <p>Condition: Mint</p>
-                <a href="/cardSale1Details.html">
-                    <img src="https://assets.pokemon.com/static-assets/content-assets/cms2-it-it/img/cards/web/SWSH4/SWSH4_IT_188.png" width="180" height="230" alt="Pikachu VMAX Card">
-                </a>
-            </article>
+
+            <div th:each="card : ${cards}">
+                <article>
+                    <h3 th:text="${card.name}">Card Name</h3>
+                    <p>Condition: <span th:text="${card.condition}">Condition</span></p>
+                    <p>Type: <span th:text="${card.cardType}">Type</span></p>
+                    <a th:href="@{/card/details/{id}(id=${card.id})}">
+                        <img th:src="${card.imageUrl}" width="180" height="230" alt="Card Image">
+                    </a>
+                </article>
+            </div>
+
             <article>
                 <h3>Charizard V</h3>
                 <p>Condition: Near-Mint</p>
@@ -46,15 +51,6 @@
                     <img src="https://m.media-amazon.com/images/I/71ncQqicNKL.jpg" width="180" height="230" alt="Charizard V Card">
                 </a>
             </article>
-            <article>
-                <h3>Blastoise GX</h3>
-                <p>Condition: Mint</p>
-                <a href="/cardSale1Details.html">
-                    <img src="https://www.cardtrader.com/uploads/blueprints/image/130479/show_blastoise-gx-rare-holo-35-214-unbroken-bonds.jpg" width="180" height="230" alt="Blastoise GX Card">
-                </a>
-            </article>
-            <!-- Segna posto per le carte inserite dal form -->
-            $$cards
         </div>
 
         <!-- Sidebar -->

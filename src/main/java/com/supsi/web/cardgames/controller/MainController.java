@@ -7,6 +7,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
@@ -19,10 +20,9 @@ public class MainController {
     private final MainService mainService = new MainService();
 
     @GetMapping("/")
-    public ResponseEntity<String> index() throws IOException {
-        return ResponseEntity.ok()
-                .contentType(MediaType.TEXT_HTML)
-                .body(mainService.getAndPopulateHTMLHomePage(cardService.getCards()));
+    public String showHomePage(Model model) {
+        model.addAttribute("cards", cardService.getCards());
+        return "index"; // Thymeleaf prende index da templates
     }
 
     @GetMapping("/card/new")
