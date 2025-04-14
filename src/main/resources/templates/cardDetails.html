@@ -35,6 +35,7 @@
             <p><strong>Descrizione:</strong></p>
             <p class="description" th:text="${card.description}">Descrizione della carta...</p>
             <button class="buy-btn">Acquista Ora</button>
+            <a th:href="@{'/card/' + ${card.id} + '/edit'}" class="edit-btn">Modifica Carta</a>
         </div>
     </div>
     <a href="/" class="back-link">Torna alla Home</a>

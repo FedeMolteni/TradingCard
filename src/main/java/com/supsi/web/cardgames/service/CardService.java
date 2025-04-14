@@ -33,7 +33,7 @@ public class CardService {
         }
         // imposta un'immagine di default se manca (da provare)
         if (card.getImageUrl() == null || card.getImageUrl().isBlank()) {
-            card.setImageUrl("https://via.placeholder.com/180x230?text=No+Image");
+            card.setImageUrl("https://placehold.co/180x230");
         }
         cards.add(card);
     }
@@ -46,7 +46,7 @@ public class CardService {
             existingCard.setCardType(updatedCard.getCardType());
             existingCard.setImageUrl(
                     (updatedCard.getImageUrl() == null || updatedCard.getImageUrl().isBlank())
-                            ? "https://via.placeholder.com/180x230?text=No+Image"
+                            ? "https://placehold.co/180x230"
                             : updatedCard.getImageUrl()
             );
         } else {

@@ -99,6 +99,26 @@ body {
     background-color: #ff9900;
 }
 
+/* Pulsante Edit */
+.edit-btn {
+    background-color: #ffcc00;
+    color: #333;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.edit-btn:hover {
+    background-color: #ff9900;
+}
+
 /* Link Torna alla Home */
 .back-link {
     display: inline-block;
