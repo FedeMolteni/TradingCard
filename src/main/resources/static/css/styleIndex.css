@@ -25,6 +25,7 @@
     border-radius: 20px;
     opacity: 0;
     animation: fadeInContent 1.5s ease-out forwards; /* Animazione di ingresso per il contenuto principale */
+    min-height: 400px; /* Altezza minima per far si che lo sfondo grigio occupi del posto */
 }
 
 /* Card Styling */
