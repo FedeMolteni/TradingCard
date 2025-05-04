@@ -126,6 +126,20 @@ aside ul li:hover {
     to { opacity: 1; transform: translateX(0); }
 }
 
+@keyframes fadeInContent {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInCard {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 
 /* For tablet and mobile screens (max-width: 1024px) */
 @media (max-width: 1024px) {
