@@ -31,10 +31,6 @@ public class CardService {
         if (card.getId() == null) {
             card.setId(idGenerator.incrementAndGet());
         }
-        // imposta un'immagine di default se manca, giusto per visualizzare qualcosa
-        if (card.getImageUrl() == null || card.getImageUrl().isBlank()) {
-            card.setImageUrl("https://placehold.co/180x230");
-        }
         cards.add(card);
     }
 
@@ -52,11 +48,7 @@ public class CardService {
             // update del tipo della carta
             existingCard.setCardType(updatedCard.getCardType());
             // update dell'immagine
-            existingCard.setImageUrl(
-                    (updatedCard.getImageUrl() == null || updatedCard.getImageUrl().isBlank())
-                            ? "https://placehold.co/180x230"
-                            : updatedCard.getImageUrl()
-            );
+            existingCard.setAttachment(updatedCard.getAttachment());
             // update dell'autore
             existingCard.setAuthor(updatedCard.getAuthor());
         } else {
@@ -77,6 +69,4 @@ public class CardService {
             }
         }
     }
-
-
 }

@@ -23,7 +23,10 @@
 
 <main class="card-container">
     <div class="card-info">
-        <img th:src="${card.imageUrl}" alt="Carta Pokémon" class="card-image"/>
+        <!-- Per caricare l'immagine, Thymeleaf costruirà qualcosa come:
+             <img src="/card/1/image" ... >
+        -->
+        <img th:src="@{/card/{id}/image(id=${card.id})}" width="180" height="230" alt="Card Image">
         <div class="details">
             <h2 th:text="${card.name}">Card Name</h2>
             <p><strong>Venditore:</strong> <span th:text="${card.author}">Autore</span></p>

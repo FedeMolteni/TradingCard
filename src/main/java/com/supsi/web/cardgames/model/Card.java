@@ -22,7 +22,7 @@ public class Card {
 
     private CardType cardType;
 
-    private String imageUrl;
+    private byte[] attachment;
 }
 
 

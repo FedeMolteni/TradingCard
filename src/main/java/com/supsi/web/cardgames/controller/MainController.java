@@ -3,13 +3,18 @@ package com.supsi.web.cardgames.controller;
 import com.supsi.web.cardgames.model.Card;
 import com.supsi.web.cardgames.model.CardCondition;
 import com.supsi.web.cardgames.model.CardType;
+import com.supsi.web.cardgames.request.CardFormRequest;
 import com.supsi.web.cardgames.service.CardService;
 import com.supsi.web.cardgames.service.MainService;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Date;
+import java.io.IOException;
 import java.util.List;
 
 @Controller
@@ -18,23 +23,7 @@ public class MainController {
     private final CardService cardService = new CardService();
     private final MainService mainService = new MainService();
 
-    public MainController() {
-        // Aggiunta carte iniziali
-        cardService.saveCard(new Card(
-                1L, "Charizard", "Carta potente di Charizard.", new Date(), "Ash",
-                CardCondition.MINT, CardType.POKEMON, "https://i.ebayimg.com/images/g/UdUAAOSwBCdgHuXx/s-l1200.jpg"
-        ));
-
-        cardService.saveCard(new Card(
-                2L, "Pikachu", "Carta iconica di Pikachu.", new Date(), "Misty",
-                CardCondition.EXCELLENT, CardType.POKEMON, "https://m.media-amazon.com/images/I/51sQ8DDmrsL._AC_UF1000,1000_QL80_.jpg"
-        ));
-
-        cardService.saveCard(new Card(
-                3L, "Blue-Eyes W.D.", "Carta rara di Blue-Eyes White Dragon.", new Date(), "Seto Kaiba",
-                CardCondition.MINT, CardType.YU_GI_OH, "https://m.media-amazon.com/images/I/51zbY7ES7zL._AC_UF1000,1000_QL80_DpWeblab_.jpg"
-        ));
-    }
+    public MainController() {}
 
     // a. GET /
     @GetMapping("/")
@@ -67,8 +56,33 @@ public class MainController {
     }
 
     // d. POST /card/new
+    // con createCard(@ModelAttribute Card card, @RequestParam("attachment") MultipartFile file)
+    // quando cerco di aggiungere una carta, Spring, fallisce nel tentativo di costruire l'oggetto Card,
+    // cerca di popolare l'oggetto Card, incluso il campo attachment: byte[], ma nel form HTML viene passato un MultipartFile
+//    @PostMapping("/card/new")
+//    public String createCard(@ModelAttribute Card card, @RequestParam("attachment") MultipartFile file) {
+//        try {
+//            if (file != null && !file.isEmpty()) {
+//                card.setAttachment(file.getBytes());
+//            }
+//        } catch (IOException e) {
+//            System.out.println("POST /card/new --> Error in uploading file");
+//            e.printStackTrace();
+//        }
+//        cardService.saveCard(card);
+//        return "redirect:/";
+//    }
+
     @PostMapping("/card/new")
-    public String createCard(@ModelAttribute Card card) {
+    public String createCard(@ModelAttribute CardFormRequest request) throws IOException {
+        byte[] attachmentBytes = null;
+        if (request.getAttachment() != null && !request.getAttachment().isEmpty()) {
+            attachmentBytes = request.getAttachment().getBytes();
+        }
+
+        Card card = new Card(null, request.getName(), request.getDescription(), request.getDate(),
+                request.getAuthor(), request.getCondition(), request.getCardType(), attachmentBytes);
+
         cardService.saveCard(card);
         return "redirect:/";
     }
@@ -89,11 +103,63 @@ public class MainController {
         return "cardSaleForm"; //  stesso form per edit e create
     }
 
+//    // f. POST /card/{id}/edit
+//    // Non viene gestito correttamente il MultipartFile con l'oggetto card (soluzione sotto)
+//    @PostMapping("/card/{id}/edit")
+//    public String updateCard(@PathVariable int id, @ModelAttribute Card card, @RequestParam("attachment") MultipartFile file) {
+//        try {
+//            if (file != null && !file.isEmpty()) {
+//                card.setAttachment(file.getBytes());
+//            }
+//        } catch (IOException e) {
+//            e.printStackTrace();
+//        }
+//        cardService.updateCard(id, card);
+//        return "redirect:/";
+//    }
+
     // f. POST /card/{id}/edit
+    // riceve un oggetto CardFormRequest (anziché direttamente un Card) quando viene inviato il modulo con il file allegato.
+    // Poi, una volta ricevuti i dati, vengono trasformati nell' oggetto Card
     @PostMapping("/card/{id}/edit")
-    public String updateCard(@PathVariable int id, @ModelAttribute Card card) {
-        cardService.updateCard(id, card);
+    public String updateCard(@PathVariable int id, @ModelAttribute CardFormRequest cardFormRequest) {
+        try {
+            // Creiamo un oggetto Card a partire dal CardFormRequest
+            Card card = new Card();
+            card.setName(cardFormRequest.getName());
+            card.setDescription(cardFormRequest.getDescription());
+            card.setDate(cardFormRequest.getDate());
+            card.setAuthor(cardFormRequest.getAuthor());
+            card.setCondition(cardFormRequest.getCondition());
+            card.setCardType(cardFormRequest.getCardType());
+
+            // Gestione dell'immagine allegata
+            if (cardFormRequest.getAttachment() != null && !cardFormRequest.getAttachment().isEmpty()) {
+                card.setAttachment(cardFormRequest.getAttachment().getBytes());
+            }
+
+            // Aggiorniamo la card nel database
+            cardService.updateCard(id, card);
+        } catch (IOException e) {
+            System.err.println("POST /card/{id}/edit --> Errore nell'update della carta");
+            e.printStackTrace();
+        }
         return "redirect:/";
+    }
+
+
+    // controller che restituisce i byte dell'immagine per una certa carta di modo da
+    // poterla stampare a schermo
+    @GetMapping("/card/{id}/image")
+    @ResponseBody
+    public ResponseEntity<byte[]> getCardImage(@PathVariable int id) {
+        Card card = cardService.getCards().get(id - 1);
+        byte[] image = card.getAttachment();
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.IMAGE_JPEG);
+
+        return new ResponseEntity<>(image, headers, HttpStatus.OK);
     }
 
     // g. GET /card/{id}/delete

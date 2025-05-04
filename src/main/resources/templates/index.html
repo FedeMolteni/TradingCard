@@ -39,7 +39,11 @@
                     <p>Condition: <span th:text="${card.condition}">Condition</span></p>
                     <p>Type: <span th:text="${card.cardType}">Type</span></p>
                     <a th:href="@{/card/{id}(id=${card.id})}">
-                        <img th:src="${card.imageUrl}" width="180" height="230" alt="Card Image">
+                        <!--
+                        Per caricare l'immagine, Thymeleaf costruirà qualcosa come:
+                        <img src="/card/1/image" ... >
+                         -->
+                        <img th:src="@{/card/{id}/image(id=${card.id})}" width="180" height="230" alt="Card Image">
                     </a>
                 </article>
             </div>
