@@ -1,53 +1,33 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::title},~{::card-container}, ~{::styles})">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vendita Carta Pokémon</title>
-    <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet">
-    <link rel="stylesheet" href="/css/styleSale1.css">
+    <title>Pokémon card details</title>
+    <th:block th:fragment="styles">
+        <link rel="stylesheet" href="/css/styleDetails.css">
+    </th:block>
 </head>
-
-<body>
-<!-- Header -->
-<header class="site-header">
-    <div class="logo">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/International_Pok%C3%A9mon_logo.svg" alt="Pokémon Logo">
-    </div>
-    <div class="extra-images">
-        <span class="cross">X</span>
-        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_of_SUPSI_Scuola_universitaria_professionale_della_Svizzera_italiana_02.jpg" alt="SUPSI Logo" class="additional-image">
-    </div>
-</header>
-
-<main class="card-container">
-    <div class="card-info">
-        <!-- Per caricare l'immagine, Thymeleaf costruirà qualcosa come:
-             <img src="/card/1/image" ... >
-        -->
-        <img th:src="@{/card/{id}/image(id=${card.id})}" width="180" height="230" alt="Card Image">
-        <div class="details">
-            <h2 th:text="${card.name}">Card Name</h2>
-            <p><strong>Venditore:</strong> <span th:text="${card.author}">Autore</span></p>
-            <p><strong>Data di pubblicazione:</strong>
-                <time th:datetime="${#dates.format(card.date, 'yyyy-MM-dd')}"
-                      th:text="${#dates.format(card.date, 'dd MMMM yyyy')}">3 Marzo 2025</time>
-            </p>
-            <p><strong>Condizioni:</strong> <span th:text="${card.condition}">Condizione</span></p>
-            <p><strong>Tipo:</strong> <span th:text="${card.cardType}">Tipo</span></p>
-            <p><strong>Descrizione:</strong></p>
-            <p class="description" th:text="${card.description}">Descrizione della carta...</p>
-            <a th:href="@{'/card/' + ${card.id} + '/edit'}" class="edit-btn">Modifica Carta</a>
-            <a th:href="@{/card/{id}/delete(id=${card.id})}" class="delete-btn">Elimina Carta</a>
+    <main class="card-container" th:fragment="card-container">
+        <div class="card-info">
+            <!-- Per caricare l'immagine, Thymeleaf costruirà qualcosa come:
+                 <img src="/card/1/image" ... >
+            -->
+            <img th:src="@{/card/{id}/image(id=${card.id})}" width="180" height="230" alt="Card Image">
+            <div class="details">
+                <h2 th:text="${card.name}">Card Name</h2>
+                <p><strong>Venditore:</strong> <span th:text="${card.author}">Autore</span></p>
+                <p><strong>Data di pubblicazione:</strong>
+                    <time th:datetime="${#dates.format(card.date, 'yyyy-MM-dd')}"
+                          th:text="${#dates.format(card.date, 'dd MMMM yyyy')}">3 Marzo 2025</time>
+                </p>
+                <p><strong>Condizioni:</strong> <span th:text="${card.condition}">Condizione</span></p>
+                <p><strong>Tipo:</strong> <span th:text="${card.cardType}">Tipo</span></p>
+                <p><strong>Descrizione:</strong></p>
+                <p class="description" th:text="${card.description}">Descrizione della carta...</p>
+                <a th:href="@{'/card/' + ${card.id} + '/edit'}" class="edit-btn">Modifica Carta</a>
+                <a th:href="@{/card/{id}/delete(id=${card.id})}" class="delete-btn">Elimina Carta</a>
+            </div>
         </div>
-    </div>
-    <a href="/" class="back-link">Torna alla Home</a>
-</main>
-
-<!-- Footer -->
-<footer>
-    <p>Copyleft &copy; 2025 by Federico Molteni | Pokémon Fan Market</p>
-</footer>
-</body>
+        <a href="/" class="back-link">Torna alla Home</a>
+    </main>
 </html>
