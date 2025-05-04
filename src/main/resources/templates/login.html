@@ -1,53 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::title},~{::form-container}, ~{::styles})">
 <head>
-    <meta charset="UTF-8">
-    <meta name="author" content="Federico Molteni">
-    <meta name="description" content="Login page">
     <title>Login Page</title>
-    <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet">
-    <link rel="stylesheet" href="/css/styleLogin.css">
+    <th:block th:fragment="styles">
+        <link rel="stylesheet" href="/css/styleLogin.css">
+    </th:block>
 </head>
 
-<body>
-    <!-- Header -->
-    <header class="site-header">
-        <div class="logo">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/International_Pok%C3%A9mon_logo.svg"
-                alt="Pokémon Logo">
-        </div>
-        <div class="extra-images">
-            <span class="cross">X</span>
-            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_of_SUPSI_Scuola_universitaria_professionale_della_Svizzera_italiana_02.jpg"
-                alt="Altra Immagine" class="additional-image">
-        </div>
-    </header>
-    <div class="form-container">
-        <h2>User Registration</h2>
-        <form action="#" method="post"></formaction>
-            <label for="first-name">First Name:</label>
-            <input type="text" id="first-name" name="first-name" required>
+<div class="form-container" th:fragment="form-container">
+    <h2>User Registration</h2>
+    <form action="#" method="post">
+        <label for="first-name">First Name:</label>
+        <input type="text" id="first-name" name="first-name" required>
 
-            <label for="last-name">Last Name:</label>
-            <input type="text" id="last-name" name="last-name" required>
+        <label for="last-name">Last Name:</label>
+        <input type="text" id="last-name" name="last-name" required>
 
-            <label for="username">Username:</label>
-            <input type="text" id="username" name="username" required>
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
 
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" required>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
 
-            <label for="confirm-password">Confirm Password:</label>
-            <input type="password" id="confirm-password" name="confirm-password" required>
-        </form>
-    </div>
+        <label for="confirm-password">Confirm Password:</label>
+        <input type="password" id="confirm-password" name="confirm-password" required>
 
-    <!-- Footer -->
-    <footer>
-        <p>Copyleft &copy; 2025 by Federico Molteni | Pokémon Fan Market</p>
-    </footer>
+        <script src="/scripts/scriptLogin.js"></script>
+    </form>
+</div>
 
-    <script src="/scripts/scriptLogin.js"></script>
-</body>
 </html>
