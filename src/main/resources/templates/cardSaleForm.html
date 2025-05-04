@@ -1,84 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::title},~{::form-container}, ~{::styles})">
 <head>
-    <meta charset="UTF-8">
-    <meta name="author" content="YourName">
-    <meta name="description" content="Sell Your Card">
     <title>Sell a Card</title>
-    <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet">
-    <link rel="stylesheet" href="/css/styleSaleForm.css">
+    <th:block th:fragment="styles">
+        <link rel="stylesheet" href="/css/styleSaleForm.css">
+    </th:block>
 </head>
+<div class="form-container" th:fragment="form-container">
 
-<body>
-    <!-- Header -->
-    <header class="site-header">
-        <div class="logo">
-            <!-- Link per il Pokémon Logo -->
-            <a href="/">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/International_Pok%C3%A9mon_logo.svg"
-                    alt="Pokémon Logo">
-            </a>
-        </div>
-        <div class="extra-images">
-            <span class="cross">X</span>
-            <!-- Link per l'altra immagine -->
-            <a href="/">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_of_SUPSI_Scuola_universitaria_professionale_della_Svizzera_italiana_02.jpg"
-                    alt="Altra Immagine" class="additional-image">
-            </a>
-        </div>
-    </header>
+    <form th:action="${card.id} != null ? '/card/' + ${card.id} + '/edit' : '/card/new'"
+          th:object="${card}" method="post" class="card-form"
+          enctype="multipart/form-data">
 
-    <div class="form-container">
+        <h2 th:text="${card.id} != null ? 'Modifica Carta' : 'Aggiungi Nuova Carta'"></h2>
 
-        <form th:action="${card.id} != null ? '/card/' + ${card.id} + '/edit' : '/card/new'"
-              th:object="${card}" method="post" class="card-form"
-              enctype="multipart/form-data">
+        <label for="name">Nome:</label>
+        <input type="text" id="name" name="name" th:field="*{name}" required/>
 
-            <h2 th:text="${card.id} != null ? 'Modifica Carta' : 'Aggiungi Nuova Carta'"></h2>
+        <label for="description">Descrizione:</label>
+        <textarea id="description" name="description" th:field="*{description}" required></textarea>
 
-            <label for="name">Nome:</label>
-            <input type="text" id="name" name="name" th:field="*{name}" required />
+        <label for="date">Data di pubblicazione:</label>
+        <input type="date" id="date" name="date" th:field="*{date}" required/>
 
-            <label for="description">Descrizione:</label>
-            <textarea id="description" name="description" th:field="*{description}" required></textarea>
+        <label for="condition">Condizione:</label>
+        <select id="condition" name="condition" th:field="*{condition}">
+            <option th:each="cond : ${conditions}"
+                    th:value="${cond}"
+                    th:text="${cond.name().replace('_', ' ')}"
+                    th:selected="${cond} == ${card.condition}">
+            </option>
+        </select>
 
-            <label for="date">Data di pubblicazione:</label>
-            <input type="date" id="date" name="date" th:field="*{date}" required />
+        <label for="cardType">Tipo di Carta:</label>
+        <select id="cardType" name="cardType" th:field="*{cardType}">
+            <option th:each="type : ${cardTypes}"
+                    th:value="${type}"
+                    th:text="${type.name().replace('_', ' ')}"
+                    th:selected="${type} == ${card.cardType}">
+            </option>
+        </select>
 
-            <label for="condition">Condizione:</label>
-            <select id="condition" name="condition" th:field="*{condition}">
-                <option th:each="cond : ${conditions}"
-                        th:value="${cond}"
-                        th:text="${cond.name().replace('_', ' ')}"
-                        th:selected="${cond} == ${card.condition}">
-                </option>
-            </select>
+        <label for="attachment">URL Immagine:</label>
+        <input type="file" id="attachment" name="attachment" accept="image/*"/>
 
-            <label for="cardType">Tipo di Carta:</label>
-            <select id="cardType" name="cardType" th:field="*{cardType}">
-                <option th:each="type : ${cardTypes}"
-                        th:value="${type}"
-                        th:text="${type.name().replace('_', ' ')}"
-                        th:selected="${type} == ${card.cardType}">
-                </option>
-            </select>
+        <label for="author">Autore:</label>
+        <input type="text" id="author" name="author" th:field="*{author}" required/>
 
-            <label for="attachment">URL Immagine:</label>
-            <input type="file" id="attachment" name="attachment" accept="image/*"/>
-
-            <label for="author">Autore:</label>
-            <input type="text" id="author" name="author" th:field="*{author}" required />
-
-            <button type="submit" class="buy-btn" th:text="${card.id} != null ? 'Salva Modifiche' : 'Crea Carta'"></button>
-        </form>
-    </div>
-
-    <!-- Footer -->
-    <footer>
-        <p>Copyleft &copy; 2025 by Federico Molteni | Pokémon Fan Market</p>
-    </footer>
-</body>
-
+        <button type="submit" class="buy-btn" th:text="${card.id} != null ? 'Salva Modifiche' : 'Crea Carta'"></button>
+    </form>
+</div>
 </html>
