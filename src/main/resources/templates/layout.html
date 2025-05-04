@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content, styles)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Federico Molteni">
+    <meta name="description" content="Pokémon Card Sale Announcements">
+    <title th:replace="${title}">SUPSI-Pokémon Card Market</title>
+    <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styleBase.css">
+    <!-- Aggiunta tramite Thymeleaf degli stili specifici di ogni pagina -->
+    <th:block th:insert="${styles}"></th:block>
+</head>
+<body>
+    <!-- Header Fragment -->
+    <header th:fragment="header">
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/International_Pok%C3%A9mon_logo.svg" alt="Pokémon Logo">
+        </div>
+        <div class="extra-images">
+            <span class="cross">X</span>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_of_SUPSI_Scuola_universitaria_professionale_della_Svizzera_italiana_02.jpg" alt="SUPSI Logo" class="additional-image">
+        </div>
+    </header>
+
+    <!-- Navigation Fragment -->
+    <nav class="navbar" th:fragment="navbar">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/card/new">Sell a Card</a></li>
+            <li><a href="#">Pokédex</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Placeholder -->
+    <div class="main-wrapper">
+        <div th:replace="${content}"></div>
+    </div>
+
+    <!-- Footer Fragment -->
+    <footer th:fragment="footer">
+        <p>Copyleft &copy; 2025 by Federico Molteni | Pokémon Fan Market</p>
+    </footer>
+</body>
+</html>

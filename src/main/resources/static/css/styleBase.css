@@ -1,0 +1,119 @@
+/* styleBase.css */
+
+/* General Styles */
+body {
+    font-family: 'Pokemon Solid', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-size: cover;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    animation: fadeIn 1s ease-out; /* Animazione di ingresso della pagina */
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+body {
+    flex: 1;
+}
+
+.main-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+/* "header" è il nome presente nel th:fragment in layout.html*/
+header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    animation: slideIn 1s ease-out; /* Animazione scivolante per l'header */
+}
+
+.logo img {
+    width:300px;
+}
+
+.extra-images {
+    display: flex;
+    align-items: center;
+}
+
+.cross {
+    font-size: 30px;
+    color: #3b3b3b;
+    font-style: italic;
+    margin-right: 20px; /* Spazio tra la "X" e l'immagine */
+    margin-left: 15px;
+}
+
+.additional-image {
+    width: 110;
+    height: 75px;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #3b3b3b;
+    padding: 15px 0;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    animation: navbarSlide 1s ease-out;
+    display: flex;
+    justify-content: center;
+}
+
+.navbar ul {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.navbar a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    text-transform: uppercase;
+    padding: 10px;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s ease-in-out;
+}
+
+.navbar a:hover {
+    background-color: #ffcc00;
+    color: #222;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0px -4px 8px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    animation: fadeInFooter 1.5s ease-out 1.5s forwards; /* Animazione per il footer */
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Animazioni */
+@keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+@keyframes slideIn { from {opacity: 0; transform: translateY(-50px);} to {opacity: 1; transform: translateY(0);} }
+@keyframes fadeInFooter { from {opacity: 0;} to {opacity: 1;} }
+@keyframes fadeInContent { from {opacity: 0; transform: translateY(50px);} to {opacity: 1; transform: translateY(0);} }
