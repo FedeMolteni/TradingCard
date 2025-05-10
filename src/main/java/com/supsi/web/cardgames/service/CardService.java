@@ -1,72 +1,45 @@
 package com.supsi.web.cardgames.service;
 
 import com.supsi.web.cardgames.model.Card;
-import lombok.Getter;
+import com.supsi.web.cardgames.repository.CardRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.Optional;
 
+@Service
 public class CardService {
 
-    @Getter
-    private final List<Card> cards = new ArrayList<>();
-    // Per assegnare id univoci
-    private final AtomicLong idGenerator = new AtomicLong();
+    @Autowired
+    private CardRepository cardRepository;
 
-    public Card getCardById(Long id) {
-        return cards.stream()
-                .filter(card -> card.getId().equals(id))
-                .findFirst()
-                .orElse(null);
+    public List<Card> getCards() {
+        return cardRepository.findAll();
     }
 
-    public void saveCard(Card card) {
-        // PER CONTROLLO:
-        System.out.println(card.toString());
-        if (card.getName() == null || card.getCondition() == null || card.getCardType() == null) {
-            throw new IllegalArgumentException("Incomplete card data in saveCard");
-        }
-        // Assegna un ID univoco se non è già presente
-        if (card.getId() == null) {
-            card.setId(idGenerator.incrementAndGet());
-        }
-        cards.add(card);
+    public Optional<Card> getCardById(Long id) {
+        return cardRepository.findById(id);
     }
 
-    public void updateCard(long id, Card updatedCard) {
-        Card existingCard = getCardById(id);
-        if (existingCard != null) {
-            // update del nome
+    public Card saveCard(Card card) {
+        return cardRepository.save(card);
+    }
+
+    public Card updateCard(Long id, Card updatedCard) {
+        return cardRepository.findById(id).map(existingCard -> {
             existingCard.setName(updatedCard.getName());
-            // update della descrizione
             existingCard.setDescription(updatedCard.getDescription());
-            // update della data di creazione
             existingCard.setDate(updatedCard.getDate());
-            // update della condizione della carta
             existingCard.setCondition(updatedCard.getCondition());
-            // update del tipo della carta
             existingCard.setCardType(updatedCard.getCardType());
-            // update dell'immagine
             existingCard.setAttachment(updatedCard.getAttachment());
-            // update dell'autore
             existingCard.setAuthor(updatedCard.getAuthor());
-        } else {
-            throw new IllegalArgumentException("Card with ID " + id + " not found while updating.");
-        }
+            return cardRepository.save(existingCard);
+        }).orElseThrow(() -> new IllegalArgumentException("Card with ID " + id + " not found."));
     }
 
-    public void deleteCard(int id) {
-        if (id <= 0 || id > cards.size()) {
-            throw new IllegalArgumentException("Card with ID " + id + " not found while removing.");
-        }
-        cards.remove(id - 1);
-        idGenerator.decrementAndGet();
-        for (Card card : cards) {
-            if (card != null) {
-                // riporto indietro tutti gli id delle carte così che sia uguale all'indice nella lista
-                card.setId(card.getId() - 1);
-            }
-        }
+    public void deleteCard(Long id) {
+        cardRepository.deleteById(id);
     }
 }

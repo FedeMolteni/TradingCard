@@ -3,9 +3,12 @@ package com.supsi.web.cardgames.controller;
 import com.supsi.web.cardgames.model.Card;
 import com.supsi.web.cardgames.model.CardCondition;
 import com.supsi.web.cardgames.model.CardType;
+import com.supsi.web.cardgames.model.User;
 import com.supsi.web.cardgames.request.CardFormRequest;
 import com.supsi.web.cardgames.service.CardService;
-import com.supsi.web.cardgames.service.MainService;
+import com.supsi.web.cardgames.service.UserService;
+import jakarta.servlet.http.HttpSession;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -15,13 +18,15 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
-import java.util.List;
+import java.util.Optional;
 
 @Controller
 public class MainController {
 
-    private final CardService cardService = new CardService();
-    private final MainService mainService = new MainService();
+    @Autowired
+    private CardService cardService;
+    @Autowired
+    private UserService userService;
 
     public MainController() {}
 
@@ -34,15 +39,12 @@ public class MainController {
 
     // b. GET /card/{id}
     @GetMapping("/card/{id}")
-    public String getCardDetails(@PathVariable int id, Model model) {
-        List<Card> cards = cardService.getCards();
-
-        if (id < 0 || id > cards.size()) {
+    public String getCardDetails(@PathVariable Long id, Model model) {
+        Optional<Card> optionalCard = cardService.getCardById(id);
+        if (optionalCard.isEmpty()) {
             return "redirect:/";
         }
-
-        Card card = cards.get(id - 1);
-        model.addAttribute("card", card);
+        model.addAttribute("card", optionalCard.get());
         return "cardDetails";
     }
 
@@ -74,30 +76,27 @@ public class MainController {
 //    }
 
     @PostMapping("/card/new")
-    public String createCard(@ModelAttribute CardFormRequest request) throws IOException {
-        byte[] attachmentBytes = null;
-        if (request.getAttachment() != null && !request.getAttachment().isEmpty()) {
-            attachmentBytes = request.getAttachment().getBytes();
+    public String createCard(@ModelAttribute CardFormRequest request, @SessionAttribute("user") User currentUser) {
+        try {
+            Card card = convertFormToCard(request, currentUser);
+            card.setUser(currentUser); // setto l'utente per la determinata carta
+            cardService.saveCard(card);
+        } catch (IOException e) {
+            System.out.println("POST /card/new --> Error in creating a new card");
+            e.printStackTrace();
         }
-
-        Card card = new Card(null, request.getName(), request.getDescription(), request.getDate(),
-                request.getAuthor(), request.getCondition(), request.getCardType(), attachmentBytes);
-
-        cardService.saveCard(card);
         return "redirect:/";
     }
 
     // e. GET /card/{id}/edit
     @GetMapping("/card/{id}/edit")
-    public String editCardForm(@PathVariable int id, Model model) {
-        List<Card> cards = cardService.getCards();
-
-        if (id < 0 || id > cards.size()) {
+    public String editCardForm(@PathVariable Long id, Model model) {
+        Optional<Card> optionalCard = cardService.getCardById(id);
+        if (optionalCard.isEmpty()) {
             return "redirect:/";
         }
 
-        Card card = cards.get(id - 1);
-        model.addAttribute("card", card);
+        model.addAttribute("card", optionalCard.get());
         model.addAttribute("conditions", CardCondition.values());
         model.addAttribute("cardTypes", CardType.values());
         return "cardSaleForm"; //  stesso form per edit e create
@@ -122,24 +121,10 @@ public class MainController {
     // riceve un oggetto CardFormRequest (anziché direttamente un Card) quando viene inviato il modulo con il file allegato.
     // Poi, una volta ricevuti i dati, vengono trasformati nell' oggetto Card
     @PostMapping("/card/{id}/edit")
-    public String updateCard(@PathVariable int id, @ModelAttribute CardFormRequest cardFormRequest) {
+    public String updateCard(@PathVariable Long id, @ModelAttribute CardFormRequest cardFormRequest, @SessionAttribute("user") User currentUser) {
         try {
-            // Creiamo un oggetto Card a partire dal CardFormRequest
-            Card card = new Card();
-            card.setName(cardFormRequest.getName());
-            card.setDescription(cardFormRequest.getDescription());
-            card.setDate(cardFormRequest.getDate());
-            card.setAuthor(cardFormRequest.getAuthor());
-            card.setCondition(cardFormRequest.getCondition());
-            card.setCardType(cardFormRequest.getCardType());
-
-            // Gestione dell'immagine allegata
-            if (cardFormRequest.getAttachment() != null && !cardFormRequest.getAttachment().isEmpty()) {
-                card.setAttachment(cardFormRequest.getAttachment().getBytes());
-            }
-
-            // Aggiorniamo la card nel database
-            cardService.updateCard(id, card);
+            Card updatedCard = convertFormToCard(cardFormRequest, currentUser);
+            cardService.updateCard(id, updatedCard);
         } catch (IOException e) {
             System.err.println("POST /card/{id}/edit --> Errore nell'update della carta");
             e.printStackTrace();
@@ -152,10 +137,14 @@ public class MainController {
     // poterla stampare a schermo
     @GetMapping("/card/{id}/image")
     @ResponseBody
-    public ResponseEntity<byte[]> getCardImage(@PathVariable int id) {
-        Card card = cardService.getCards().get(id - 1);
-        byte[] image = card.getAttachment();
+    public ResponseEntity<byte[]> getCardImage(@PathVariable Long id) {
+        Optional<Card> optionalCard = cardService.getCardById(id);
 
+        if (optionalCard.isEmpty() || optionalCard.get().getAttachment() == null) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        byte[] image = optionalCard.get().getAttachment();
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.IMAGE_JPEG);
 
@@ -164,7 +153,7 @@ public class MainController {
 
     // g. GET /card/{id}/delete
     @GetMapping("/card/{id}/delete")
-    public String deleteCard(@PathVariable int id) {
+    public String deleteCard(@PathVariable Long id) {
         cardService.deleteCard(id);
         return "redirect:/";
     }
@@ -173,5 +162,35 @@ public class MainController {
     @GetMapping("/register")
     public String registerPage() {
         return "login";
+    }
+
+    @PostMapping("/login")
+    public String login(@RequestParam String username, HttpSession session) {
+        Optional<User> user = userService.findByUsername(username);
+        if (user.isPresent()) {
+            session.setAttribute("user", user);
+            return "redirect:/";
+        }
+        return "login"; // login fallito
+    }
+
+
+    // Metodo privato per convertire CardFormRequest in Card
+    private Card convertFormToCard(CardFormRequest request, User user) throws IOException {
+        byte[] attachment = null;
+        if (request.getAttachment() != null && !request.getAttachment().isEmpty()) {
+            attachment = request.getAttachment().getBytes();
+        }
+
+        return new Card(null,
+                request.getName(),
+                request.getDescription(),
+                request.getDate(),
+                request.getAuthor(),
+                request.getCondition(),
+                request.getCardType(),
+                attachment,
+                user
+        );
     }
 }
