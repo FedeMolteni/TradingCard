@@ -27,9 +27,11 @@ public class Card {
     private String author;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "card_condition", columnDefinition = "VARCHAR(50)")
     private CardCondition condition;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "card_type", columnDefinition = "VARCHAR(50)")
     private CardType cardType;
 
     @Lob
