@@ -1,65 +1,91 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content, styles)">
+<html lang="en" th:fragment="layout(title, main, h1)" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
-    <meta charset="UTF-8">
-    <meta name="author" content="Federico Molteni">
-    <meta name="description" content="Pokémon Card Sale Announcements">
-    <title th:replace="${title}">SUPSI-Pokémon Card Market</title>
+    <meta charset="UTF-8" name="Federico Molteni">
+    <title th:replace="${title}"></title>
     <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet">
-    <link rel="stylesheet" href="/css/styleBase.css">
-    <!-- Aggiunta tramite Thymeleaf degli stili specifici di ogni pagina -->
-    <th:block th:insert="${styles}"></th:block>
+    <link rel="icon" type="image/x-icon" th:href="@{/images/favicon.jpg}">
 </head>
-<body>
-    <!-- Header Fragment -->
-    <header th:fragment="header">
-        <div class="logo">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/International_Pok%C3%A9mon_logo.svg" alt="Pokémon Logo">
-        </div>
-        <div class="extra-images">
-            <span class="cross">X</span>
-            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_of_SUPSI_Scuola_universitaria_professionale_della_Svizzera_italiana_02.jpg" alt="SUPSI Logo" class="additional-image">
-        </div>
-    </header>
 
-    <!-- Navigation Fragment -->
-    <nav th:fragment="navbar" class="navbar navbar-expand-lg">
-        <div class="container">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+<body class="bg-light">
+
+<!-- HEADER -->
+<header th:fragment="header">
+    <!-- Titolo della pagina -->
+    <div th:replace="${h1}" class="container py-3 text-center"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom shadow-sm" data-bs-theme="light">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-semibold" href="/">Home</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
+
+            <div class="collapse navbar-collapse justify-content-between" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link" href="/">Home</a>
+                        <a class="nav-link active" aria-current="page" href="/card/new">Sell a card</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/card/new">Sell a Card</a>
+                        <a class="nav-link" href="#">Random Link</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Pokédex</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/register">Register</a>
+                        <a class="nav-link disabled" aria-disabled="true">Pulsante disabilitato</a>
                     </li>
                 </ul>
+
+                <!-- Utente autenticato -->
+                <div class="d-flex align-items-center gap-3" sec:authorize="isAuthenticated()">
+                    <span class="text-muted">Hello, <span sec:authentication="name"></span></span>
+                    <form role="search">
+                        <a th:href="@{/logout}" class="btn btn-outline-success">Logout</a>
+                    </form>
+                </div>
+
+                <!-- Utente NON autenticato -->
+                <div class="d-flex gap-2" sec:authorize="!isAuthenticated()">
+                    <a th:href="@{/register}" class="btn btn-outline-success">Register</a>
+                    <a th:href="@{/login}" class="btn btn-outline-primary">Login</a>
+                </div>
             </div>
         </div>
     </nav>
+</header>
 
-    <!-- Main Content Placeholder -->
-    <div class="main-wrapper">
-        <div th:replace="${content}"></div>
+<!-- LAYOUT: SIDEBAR + MAIN -->
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar py-4 border-end" style="min-height: 100vh;">
+            <ul class="list-group list-group-flush rounded">
+                <li class="list-group-item fw-bold bg-light">Upcoming events:</li>
+                <li class="list-group-item">#1 Use of HTML</li>
+                <li class="list-group-item">#2 Using CSS</li>
+                <li class="list-group-item">#3 Learn JavaScript</li>
+                <li class="list-group-item">#4 Spring MVC</li>
+                <li class="list-group-item">#5 Thymeleaf introduction</li>
+                <li class="list-group-item">#6 Bootstrap</li>
+                <li class="list-group-item">#7 Spring data</li>
+                <li class="list-group-item">#8 Spring security</li>
+                <li class="list-group-item">#9 Coming soon...</li>
+            </ul>
+        </nav>
+
+        <!-- Contenuto principale -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-5 py-4">
+            <div th:insert="${main}"></div>
+        </main>
     </div>
+</div>
 
-    <!-- Footer Fragment -->
-    <footer th:fragment="footer" class="bg-dark text-white py-3 shadow d-flex" style="background-color: #3b3b3b !important;">
-        <div class="container text-center align-items-center justify-content-center">
-            <p class="mb-0 fw-bold">Copyleft © 2025 by Federico Molteni | Pokémon Fan Market</p>
-        </div>
-    </footer>
+<!-- FOOTER -->
+<footer class="bg-light text-center text-lg-start border-top">
+    <div class="text-center p-3 text-muted" style="background-color: #f1f1f1;">
+        © 2025 Molteni Federico
+    </div>
+</footer>
 
-    <!-- Bootstrap JS and Popper.js -->
-    <script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+<script src="/script/register.js"></script>
 </body>
 </html>

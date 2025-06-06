@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{layout :: layout(~{::title}, ~{::content}, ~{::h1})}">
+<head>
+  <title>Edit Card</title>
+</head>
+<body>
+
+<h1 th:fragment="h1" th:text="${titleString}"></h1>
+
+<form th:fragment="content" th:object="${card}" th:action="@{'/card/' + ${card.id} + '/edit'}" method="post" enctype="multipart/form-data">
+
+  <!-- Inserimento del nome della carta-->
+  <div class="input-group">
+    <span class="input-group-text" id="card_name_input">Card name:</span>
+    <input type="text" class="form-control" placeholder="Insert card name here..." aria-label="CardName" aria-describedby="visible-addon" th:field="*{name}" required>
+  </div>
+
+  <!-- Inserimento della descrizione -->
+  <div class="input-group">
+    <span class="input-group-text">Description:</span>
+    <textarea class="form-control" aria-label="With textarea" th:field="*{description}" required></textarea>
+  </div>
+
+  <!-- Inserimento della data -->
+  <div class="mb-3" >
+    <label for="releaseDate" class="form-label">Release Date:</label>
+    <input type="date" class="form-control" id="releaseDate" th:field="*{date}" required/>
+  </div>
+
+  <!-- Inserimento del nome dell'autore-->
+  <div class="input-group">
+    <span class="input-group-text" id="author_input">Author:</span>
+    <input type="text" class="form-control" placeholder="Insert author name here..." aria-label="CardName" aria-describedby="visible-addon" th:field="*{author}" required>
+  </div>
+
+  <!-- DA SEGNARSI COME STAMPARE I VALORI DELL'ENUM -->
+  <!-- Inserimento della condizione della carta -->
+  <div class="input-group mb-3">
+    <label class="input-group-text" for="inputGroupSelect01">Card Condition:</label>
+    <select class="form-select" id="inputGroupSelect01" th:field="*{cardcondition}">
+      <option th:each="item : ${conditions}"
+              th:value="${item}"
+              th:text="${item}">
+      </option>
+    </select>
+  </div>
+
+  <!-- Inserimento del tipo della carta -->
+  <div class="input-group mb-3">
+    <label class="input-group-text" for="inputGroupSelect02">Card Type:</label>
+    <select class="form-select" id="inputGroupSelect02" th:field="*{cardtype}">
+      <option th:each="item : ${cardtypes}"
+              th:value="${item}"
+              th:text="${item}">
+      </option>
+    </select>
+  </div>
+
+  <div class="input-group mb-3">
+    <label class="input-group-text" for="attachment">Upload image</label>
+    <input th:field="*{attachment}" name="attachmentFile" type="file" class="form-control" id="attachment" accept="image/png, image/gif, image/jpeg">
+  </div>
+
+  <!-- Pulsante di invio del form -->
+  <div class="col-12">
+    <button th:text="${buttonName}" class="btn btn-primary" type="submit"></button>
+  </div>
+
+</form>
+
+</body>
+</html>
