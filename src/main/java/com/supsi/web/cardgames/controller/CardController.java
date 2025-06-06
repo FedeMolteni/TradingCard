@@ -8,7 +8,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/cards")
-public class CardApiController {
+public class CardController {
 
     private final CardService cardService = new CardService();
 

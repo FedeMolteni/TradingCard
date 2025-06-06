@@ -4,7 +4,6 @@ import com.supsi.web.cardgames.model.Card;
 import com.supsi.web.cardgames.model.CardCondition;
 import com.supsi.web.cardgames.model.CardType;
 import com.supsi.web.cardgames.model.User;
-import com.supsi.web.cardgames.request.CardFormRequest;
 import com.supsi.web.cardgames.service.CardService;
 import com.supsi.web.cardgames.service.UserService;
 import jakarta.servlet.http.HttpSession;
