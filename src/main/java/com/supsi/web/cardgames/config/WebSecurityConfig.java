@@ -40,7 +40,7 @@ public class WebSecurityConfig {
                         .requestMatchers("/css/**").permitAll()
                         .requestMatchers("/webjars/**").permitAll()
                         .requestMatchers("/fonts/**").permitAll()
-                        .requestMatchers("/script/**").permitAll() // aggiunto questo perchè non funzionava lo script
+                        .requestMatchers("/scripts/**").permitAll() // aggiunto questo perchè non funzionava lo script
                         .anyRequest().authenticated()
                 )
                 .build();
