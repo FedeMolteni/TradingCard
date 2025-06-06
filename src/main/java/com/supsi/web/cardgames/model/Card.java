@@ -1,43 +1,53 @@
 package com.supsi.web.cardgames.model;
 
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 
+@Getter @Setter @NoArgsConstructor @ToString
 @Entity
-@Getter @Setter @AllArgsConstructor @NoArgsConstructor @ToString
 public class Card {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
-    @Column
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // auto-incrementale
+    private int id;
+
     private String name;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(columnDefinition = "TEXT") // così è text e non varchar
     private String description;
 
-    @Column
+    // Aggiunta questa annotation per sistemare l'errore di conversione da form a "Date" di java
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date date;
 
-    @Column
     private String author;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "card_condition", columnDefinition = "VARCHAR(50)")
-    private CardCondition condition;
-
+    private CardCondition cardcondition;
     @Enumerated(EnumType.STRING)
-    @Column(name = "card_type", columnDefinition = "VARCHAR(50)")
-    private CardType cardType;
+    private CardType cardtype;
 
-    @Lob
+    @Lob // Contrassegna il campo "attachment" per l'archiviazione di oggetti binari di grandi dimensioni (BLOB).
     private byte[] attachment;
 
     @ManyToOne
-    @JoinColumn(name = "user_id")
-    private User user;
+    @JoinColumn(name = "user_id") // chiave esterna
+    private User owner;
+
+    public Card(int id, String name, String description, Date date, String author, CardCondition cardcondition, CardType cardtype,  byte[] attachment) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.date = date;
+        this.author = author;
+        this.cardcondition = cardcondition;
+        this.cardtype = cardtype;
+        this.attachment = attachment;
+    }
 }
