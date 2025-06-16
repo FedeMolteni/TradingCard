@@ -11,6 +11,12 @@
 <div class="card shadow p-4" style="width: 100%; max-width: 400px;">
     <h2 class="text-center mb-4">SUPSI - Login Page</h2>
 
+    <!-- Spring Security, quando la login fallisce, ti reindirizza a /login?error, e il parametro error viene passato automaticamente -->
+    <!-- Messaggio di errore -->
+    <div th:if="${param.error}" class="alert alert-danger" role="alert">
+        Username o password errati. Riprova.
+    </div>
+
     <form th:action="@{/login}" th:method="POST" class="needs-validation" novalidate>
         <!-- Username -->
         <div class="mb-3">
