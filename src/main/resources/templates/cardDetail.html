@@ -10,32 +10,31 @@
 <h1 th:fragment="h1">Card details</h1>
 
 <!-- Contenuto principale -->
-<div th:fragment="content" class="d-flex justify-content-center">
-    <div class="card shadow-sm border-0" style="width: 22rem;" th:object="${card}">
-        <img th:src="@{/card/{id}/image(id=${card.id})}" class="card-img-top" alt="image" style="object-fit: cover;">
+<div th:fragment="content">
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-6 justify-content-center">
+                <img th:src="@{/card/{id}/image(id=${card.id})}" class="card-img-top" alt="image" style="object-fit: cover; height: 600px; width: 400px;">
+            </div>
+            <div class="col-md-6">
+                <h3 th:text="${card.name}">Nome</h3>
+                <p><strong>Autore:</strong> <span th:text="${card.author}">Autore</span></p>
+                <p><strong>Descrizione:</strong></p>
+                <p th:text="${card.description}">Descrizione</p>
+                <p><strong>Condizione:</strong> <span th:text="${card.cardcondition}">Condizione</span></p>
+                <p><strong>Tipo:</strong> <span th:text="${card.cardtype}">Tipo</span></p>
 
-        <div class="card-body">
-            <h5 class="card-title" th:text="${card.name}"></h5>
-            <p class="card-text text-muted" th:text="${card.description}"></p>
-        </div>
-
-        <ul class="list-group list-group-flush">
-            <li class="list-group-item">
-                <strong>Type:</strong> <span th:text="${card.getCardtype()}"></span>
-            </li>
-            <li class="list-group-item">
-                <strong>Condition:</strong> <span th:text="${card.getCardcondition()}"></span>
-            </li>
-        </ul>
-
-        <div class="card-body d-flex flex-wrap gap-2 justify-content-end">
-            <a th:href="@{/card/{id}/delete(id=${card.getId()})}" sec:authorize="hasRole('ADMIN')" class="btn btn-outline-danger btn-sm">Delete</a>
-            <a th:href="@{/card/{id}/edit(id=${card.getId()})}" sec:authorize="hasRole('ADMIN')" class="btn btn-outline-secondary btn-sm">Edit</a>
-            <a th:href="@{/card/{id}/sell(id=${card.getId()})}" sec:authorize="isAuthenticated()" class="btn btn-primary btn-sm">Sell</a>
-            <p sec:authorize="!isAuthenticated()" class="fst-italic fw-bold" style="color: darkorange">Login to operate on the card!</p>
+                <div class="card-body d-flex flex-wrap gap-2 justify-content-start">
+                    <a th:href="@{/card/{id}/delete(id=${card.getId()})}" sec:authorize="hasRole('ADMIN')" class="btn btn-outline-danger btn-sm">Delete</a>
+                    <a th:href="@{/card/{id}/edit(id=${card.getId()})}" sec:authorize="hasRole('ADMIN')" class="btn btn-outline-secondary btn-sm">Edit</a>
+                    <a th:href="@{/card/{id}/sell(id=${card.getId()})}" sec:authorize="isAuthenticated()" class="btn btn-primary btn-sm">Sell</a>
+                    <p sec:authorize="!isAuthenticated()" class="fst-italic fw-bold" style="color: darkorange">Login to operate on the card!</p>
+                </div>
+            </div>
         </div>
     </div>
 </div>
+
 
 </body>
 </html>
