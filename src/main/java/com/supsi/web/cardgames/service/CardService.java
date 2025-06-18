@@ -26,8 +26,8 @@ public class CardService {
     public void updateCard(Card updatedCard) {
         if (cardRepository.existsById(updatedCard.getId())) {
             cardRepository.save(updatedCard);
-        }
-        throw new IllegalArgumentException("Card with ID: " + updatedCard.getId() + " not found");
+        } else
+            throw new IllegalArgumentException("Card with ID: " + updatedCard.getId() + " not found");
     }
 
     public void deleteCard(int id) {

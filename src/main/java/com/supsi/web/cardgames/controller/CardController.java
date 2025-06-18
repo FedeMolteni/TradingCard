@@ -9,12 +9,15 @@ import com.supsi.web.cardgames.model.User;
 import com.supsi.web.cardgames.service.CardService;
 import com.supsi.web.cardgames.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+
+import java.util.Date;
 import java.util.List;
 
 @Controller
@@ -85,27 +88,38 @@ public class CardController {
     }
 
     @PostMapping("/card/{id}/edit")
-    public String updateCard(@PathVariable("id") int cardId, @ModelAttribute Card updatedCard, @RequestParam("attachmentFile") MultipartFile file) {
+    public String updateCard(
+            @PathVariable("id") int cardId,
+            @RequestParam("name") String name,
+            @RequestParam("description") String description,
+            @RequestParam("date") @DateTimeFormat(pattern = "yyyy-MM-dd") Date date,
+            @RequestParam("author") String author,
+            @RequestParam("cardcondition") CardCondition cardcondition,
+            @RequestParam("cardtype") CardType cardtype,
+            @RequestParam(value = "attachmentFile", required = false) MultipartFile file
+    ) {
         Card existingCard = cardService.findCardById(cardId);
+        if (existingCard == null) return "redirect:/error";
+
         try {
-            if (!file.isEmpty()) {
-                updatedCard.setAttachment(file.getBytes());
-            } else {
-                updatedCard.setAttachment(existingCard.getAttachment()); // mantieni la vecchia immagine
+            if (file != null && !file.isEmpty()) {
+                existingCard.setAttachment(file.getBytes());
             }
+            // Altrimenti mantieni immagine precedente
         } catch (Exception e) {
             e.printStackTrace();
         }
-        // Aggiorna solo i campi modificabili
-        existingCard.setName(updatedCard.getName());
-        existingCard.setDescription(updatedCard.getDescription());
-        existingCard.setDate(updatedCard.getDate());
-        existingCard.setAuthor(updatedCard.getAuthor());
-        existingCard.setCardcondition(updatedCard.getCardcondition());
-        existingCard.setCardtype(updatedCard.getCardtype());
-        // Salva la carta aggiornata
+
+        existingCard.setName(name);
+        existingCard.setDescription(description);
+        existingCard.setDate(date);
+        existingCard.setAuthor(author);
+        existingCard.setCardcondition(cardcondition);
+        existingCard.setCardtype(cardtype);
+
         cardService.updateCard(existingCard);
         return "redirect:/";
     }
+
 }
 

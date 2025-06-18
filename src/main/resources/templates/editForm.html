@@ -56,9 +56,15 @@
     </select>
   </div>
 
+  <div>
+    <label>Current image:</label><br>
+    <img th:src="@{'/card/' + ${card.id} + '/image'}" style="max-width: 200px;" alt="Current card image">
+  </div>
+
   <div class="input-group mb-3">
     <label class="input-group-text" for="attachment">Upload image</label>
-    <input th:field="*{attachment}" name="attachmentFile" type="file" class="form-control" id="attachment" accept="image/png, image/gif, image/jpeg">
+    <input type="file" class="form-control" id="attachment"
+           name="attachmentFile" accept="image/png, image/gif, image/jpeg">
   </div>
 
   <!-- Pulsante di invio del form -->
