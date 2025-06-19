@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+// commentino
 @SpringBootApplication
 public class CardgamesApplication {
 	private final PasswordEncoder passwordEncoder =  new BCryptPasswordEncoder();
